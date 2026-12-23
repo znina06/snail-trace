@@ -156,7 +156,7 @@ body.sound-off .sound-toggle .ico-off {
     overflow-x: hidden;
     overflow-y: auto;
     background-color: #f7f3ed;
-    background-image: linear-gradient(rgba(250, 247, 242, 0.42), rgba(250, 247, 242, 0.42)), url("img/season/paper-texture.png");
+    background-image: linear-gradient(rgba(250, 247, 242, 0.42), rgba(250, 247, 242, 0.42)), url("img/season/paper-texture.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -1333,7 +1333,7 @@ body.sound-off .sound-toggle .ico-off {
     content: "";
     position: absolute;
     inset: -6%;
-    background: url("img/season/paper-texture.png") center / cover no-repeat;
+    background: url("img/season/paper-texture.webp") center / cover no-repeat;
     animation: tkPaperDrift 42s ease-in-out infinite alternate;
     will-change: transform;
     z-index: 0;
@@ -1419,7 +1419,7 @@ body.sound-off .sound-toggle .ico-off {
 .head-layer {
     position: absolute;
     inset: 0;
-    background-image: url("img/treehole/typewriter.png");
+    background-image: url("img/treehole/typewriter.webp");
     background-size: 100% 100%;
     background-repeat: no-repeat;
     clip-path: inset(37.3% 29.2% 49.8% 28.8%);
@@ -1625,7 +1625,7 @@ body.sound-off .sound-toggle .ico-off {
     height: 100vh;
     overflow: hidden;
     background-color: #f7f3ed;
-    background-image: linear-gradient(rgba(250, 247, 242, 0.42), rgba(250, 247, 242, 0.42)), url("img/season/paper-texture.png");
+    background-image: linear-gradient(rgba(250, 247, 242, 0.42), rgba(250, 247, 242, 0.42)), url("img/season/paper-texture.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

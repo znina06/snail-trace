@@ -4,9 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>蜗迹 · 慢生长</title>
-    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Great+Vibes&display=swap">
-    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap">
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Great+Vibes&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Great+Vibes&display=swap"></noscript>
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap"></noscript>
     <link rel="stylesheet" href="style.css?v=20261212d30">
+    <script>
+        document.addEventListener('error', function (event) {
+            var target = event.target;
+            if (!target || target.tagName !== 'IMG' || target.dataset.perfRetry) return;
+            if (/^(data:|blob:)/i.test(target.src)) return;
+            target.dataset.perfRetry = '1';
+            var originalSrc = target.src;
+            window.setTimeout(function () { target.src = originalSrc; }, 900);
+        }, true);
+    </script>
+
 </head>
 <body>
 
@@ -28,10 +41,10 @@
 
     <!-- 首页封面 -->
     <section class="home" style="display:none">
-        <video class="home-video" src="img/WeChat_20261208093829.mp4" poster="img/home-final.png" autoplay muted playsinline></video>
+        <video class="home-video" src="img/WeChat_20261208093829.mp4" poster="img/home-final.png" autoplay muted playsinline decoding="async" preload="auto"></video>
         <img class="home-static" src="img/home-final.png" alt="定格背景">
         <div class="home-content">
-            <img class="title-img" src="img/snail-title.png" alt="Snail Trace">
+            <img class="title-img" src="img/snail-title.webp" alt="Snail Trace">
             <p>蜗牛·慢生长。像蜗牛一样，一步一步留下自己的痕迹，在春夏秋冬里安静地舒展、沉淀、蓄力。</p>
             <button class="enter-btn" onclick="goToSeasonSelect()">进入四季</button>
         </div>
@@ -46,18 +59,18 @@
             <p class="four-sub">点击一只蜗牛，走进属于这个季节的作品</p>
             <div class="card-wrap">
                 <div class="card" onclick="goToDetail('spring')">
-                    <img class="card-snail" src="img/season/tight/snail-spring.png" alt="春蜗牛">
+                    <img class="card-snail" src="img/season/tight/snail-spring.webp" alt="春蜗牛">
                     <div class="card-text">
                         <div class="card-cn">春</div>
                         <div class="card-sub">
-                            <img class="card-en" src="img/season/imgseasonspring-english.png" alt="Spring">
+                            <img class="card-en" src="img/season/imgseasonspring-english.webp" alt="Spring">
                             <span class="card-dot">·</span>
                             <span class="card-word">萌发</span>
                         </div>
                     </div>
                 </div>
                 <div class="card" onclick="goToDetail('summer')">
-                    <img class="card-snail" src="img/season/tight/snail-summer.png" alt="夏蜗牛">
+                    <img class="card-snail" src="img/season/tight/snail-summer.webp" alt="夏蜗牛">
                     <div class="card-text">
                         <div class="card-cn">夏</div>
                         <div class="card-sub">
@@ -68,7 +81,7 @@
                     </div>
                 </div>
                 <div class="card" onclick="goToDetail('autumn')">
-                    <img class="card-snail" src="img/season/tight/snail-autumn.png" alt="秋蜗牛">
+                    <img class="card-snail" src="img/season/tight/snail-autumn.webp" alt="秋蜗牛">
                     <div class="card-text">
                         <div class="card-cn">秋</div>
                         <div class="card-sub">
@@ -79,11 +92,11 @@
                     </div>
                 </div>
                 <div class="card" onclick="goToDetail('winter')">
-                    <img class="card-snail" src="img/season/tight/snail-winter.png" alt="冬蜗牛">
+                    <img class="card-snail" src="img/season/tight/snail-winter.webp" alt="冬蜗牛">
                     <div class="card-text">
                         <div class="card-cn">冬</div>
                         <div class="card-sub">
-                            <img class="card-en" src="img/season/imgseasonwinter-english.png" alt="Winter">
+                            <img class="card-en" src="img/season/imgseasonwinter-english.webp" alt="Winter">
                             <span class="card-dot">·</span>
                             <span class="card-word">蓄力</span>
                         </div>
@@ -99,7 +112,7 @@
 
     <!-- 春天详情页 -->
     <section class="detail-page spring-page">
-        <video class="spring-bg" autoplay loop muted playsinline>
+        <video class="spring-bg" autoplay loop muted playsinline decoding="async" preload="metadata">
             <source src="img/spring.mp4?v=20261209a" type="video/mp4">
         </video>
         <div class="winter-stage" id="springStage">
@@ -108,24 +121,24 @@
                 <canvas id="springLinks" width="1908" height="1030" style="position:absolute;left:0;top:0;width:1908px;height:1030px;z-index:0;pointer-events:none;"></canvas>
 
                 <!-- z1 海报 -->
-                <img class="pile-item pile-poster" src="img/Spring1.png" alt="春天作品" data-src="img/spring/spring-grow.webp">
+                <img class="pile-item pile-poster" src="img/Spring1.webp" alt="春天作品" data-src="img/spring/spring-grow.webp?v=20261223anim">
 
                 <!-- z3 邮票日历 -->
-                <div class="pile-item pile-cal" data-src="img/spring/stampCal_t.png">
-                    <img src="img/spring/stampCal_t.png" alt="">
+                <div class="pile-item pile-cal" data-src="img/spring/stampCal_t.webp">
+                    <img src="img/spring/stampCal_t.webp" alt="">
                 </div>
 
                 <!-- z6 蝴蝶结 -->
                 <img class="pile-bow" src="img/winter/bow_hi.png" alt="">
 
                 <!-- z4 圆贴 -->
-                <div class="pile-item pile-round" data-src="img/spring/round_t.png">
-                    <img src="img/spring/round_t.png" alt="">
+                <div class="pile-item pile-round" data-src="img/spring/round_t.webp">
+                    <img src="img/spring/round_t.webp" alt="">
                 </div>
 
                 <!-- z2 卡头 -->
-                <div class="pile-item pile-head" data-src="img/spring/cardHead_t.png">
-                    <img src="img/spring/cardHead_t.png" alt="">
+                <div class="pile-item pile-head" data-src="img/spring/cardHead_t.webp">
+                    <img src="img/spring/cardHead_t.webp" alt="">
                 </div>
 
                 <!-- z5 椭圆贴 -->
@@ -136,7 +149,7 @@
         </div>
 
         <div class="autumn-foot">
-            <img class="winter-script" src="img/season/imgseasonspring-english.png" alt="Spring">
+            <img class="winter-script" src="img/season/imgseasonspring-english.webp" alt="Spring">
             <p class="winter-cap">春天唤醒万物。蜗牛从藏身之处慢慢爬出，一步一步往前走，<br>在和风与新芽里，温柔地开始生长。</p>
         </div>
 
@@ -148,7 +161,7 @@
 
     <!-- 夏天详情页 -->
     <section class="detail-page spring-page summer-page">
-        <video class="spring-bg" autoplay loop muted playsinline>
+        <video class="spring-bg" autoplay loop muted playsinline decoding="async" preload="metadata">
             <source src="img/summer.mp4" type="video/mp4">
         </video>
 
@@ -158,24 +171,24 @@
                 <canvas id="summerLinks" width="1908" height="1030" style="position:absolute;left:0;top:0;width:1908px;height:1030px;z-index:0;pointer-events:none;"></canvas>
 
                 <!-- z1 海报 -->
-                <img class="pile-item pile-poster" src="img/Summer1.png" alt="夏天作品" data-src="img/summer/summer-video.webp">
+                <img class="pile-item pile-poster" src="img/Summer1.webp" alt="夏天作品" data-src="img/summer/summer-video.webp">
 
                 <!-- z3 邮票日历 -->
-                <div class="pile-item pile-cal" data-src="img/summer/stampCal_t.png">
-                    <img src="img/summer/stampCal_t.png" alt="">
+                <div class="pile-item pile-cal" data-src="img/summer/stampCal_t.webp">
+                    <img src="img/summer/stampCal_t.webp" alt="">
                 </div>
 
                 <!-- z6 蝴蝶结 -->
                 <img class="pile-bow" src="img/winter/bow_hi.png" alt="">
 
                 <!-- z4 圆贴 -->
-                <div class="pile-item pile-round" data-src="img/summer/round_t.png">
-                    <img src="img/summer/round_t.png" alt="">
+                <div class="pile-item pile-round" data-src="img/summer/round_t.webp">
+                    <img src="img/summer/round_t.webp" alt="">
                 </div>
 
                 <!-- z2 卡头 -->
-                <div class="pile-item pile-head" data-src="img/summer/cardHead_t.png">
-                    <img src="img/summer/cardHead_t.png" alt="">
+                <div class="pile-item pile-head" data-src="img/summer/cardHead_t.webp">
+                    <img src="img/summer/cardHead_t.webp" alt="">
                 </div>
 
                 <!-- z5 椭圆贴 -->
@@ -198,7 +211,7 @@
 
     <!-- 秋天详情页 -->
     <section class="detail-page spring-page autumn-page">
-        <video class="spring-bg" autoplay loop muted playsinline>
+        <video class="spring-bg" autoplay loop muted playsinline decoding="async" preload="metadata">
             <source src="img/autumn.mp4" type="video/mp4">
         </video>
 
@@ -208,29 +221,29 @@
                 <canvas id="autumnLinks" width="1908" height="1030" style="position:absolute;left:0;top:0;width:1908px;height:1030px;z-index:0;pointer-events:none;"></canvas>
 
                 <!-- z1 海报 -->
-                <img class="pile-item pile-poster" src="img/Autumn1.jpg" alt="秋天作品" data-src="img/autumn/autumn-fall.webp">
+                <img class="pile-item pile-poster" src="img/Autumn1.jpg" alt="秋天作品" data-src="img/autumn/autumn-fall.webp?v=20261223anim">
 
                 <!-- z3 邮票日历 -->
-                <div class="pile-item pile-cal" data-src="img/autumn/stampCal_t.png">
-                    <img src="img/autumn/stampCal_t.png" alt="">
+                <div class="pile-item pile-cal" data-src="img/autumn/stampCal_t.webp">
+                    <img src="img/autumn/stampCal_t.webp" alt="">
                 </div>
 
                 <!-- z6 蝴蝶结 -->
                 <img class="pile-bow" src="img/winter/bow_hi.png" alt="">
 
                 <!-- z4 圆贴 -->
-                <div class="pile-item pile-round" data-src="img/autumn/round_t.png">
-                    <img src="img/autumn/round_t.png" alt="">
+                <div class="pile-item pile-round" data-src="img/autumn/round_t.webp">
+                    <img src="img/autumn/round_t.webp" alt="">
                 </div>
 
                 <!-- z2 卡头 -->
-                <div class="pile-item pile-head" data-src="img/autumn/cardHead_t.png">
-                    <img src="img/autumn/cardHead_t.png" alt="">
+                <div class="pile-item pile-head" data-src="img/autumn/cardHead_t.webp">
+                    <img src="img/autumn/cardHead_t.webp" alt="">
                 </div>
 
                 <!-- z5 椭圆贴 -->
-                <div class="pile-item pile-oval" data-src="img/autumn/ovalTag_t.png">
-                    <img src="img/autumn/ovalTag_t.png" alt="">
+                <div class="pile-item pile-oval" data-src="img/autumn/ovalTag_t.webp">
+                    <img src="img/autumn/ovalTag_t.webp" alt="">
                 </div>
             </div>
         </div>
@@ -248,7 +261,7 @@
 
     <!-- 冬天详情页：拼贴式作品墙 -->
     <section class="detail-page spring-page winter-page">
-        <video class="spring-bg" autoplay loop muted playsinline>
+        <video class="spring-bg" autoplay loop muted playsinline decoding="async" preload="metadata">
             <source src="img/winter.mp4" type="video/mp4">
         </video>
 
@@ -259,35 +272,35 @@
                 <canvas class="winter-links" id="winterLinks" width="1908" height="1030" style="position:absolute;left:0;top:0;width:1908px;height:1030px;z-index:0;pointer-events:none;"></canvas>
 
                 <!-- z1 海报：垫在最底下 -->
-                <img class="pile-item pile-poster" src="img/Winter1.jpg" alt="冬天作品" data-src="img/winter/winter-snow.webp">
+                <img class="pile-item pile-poster" src="img/Winter1.webp" alt="冬天作品" data-src="img/winter/winter-snow.webp">
 
                 <!-- z2 邮票日历：压在海报上 -->
-                <div class="pile-item pile-cal" data-src="img/winter/stampCal_t.png">
-                    <img src="img/winter/stampCal_t.png" alt="">
+                <div class="pile-item pile-cal" data-src="img/winter/stampCal_t.webp">
+                    <img src="img/winter/stampCal_t.webp" alt="">
                 </div>
 
                 <!-- z6 双线蝴蝶结：整张图压在最上层，把素材包起来 -->
                 <img class="pile-bow" src="img/winter/bow_hi.png" alt="">
 
                 <!-- z4 圆贴 -->
-                <div class="pile-item pile-round" data-src="img/winter/round_t.png">
-                    <img src="img/winter/round_t.png" alt="">
+                <div class="pile-item pile-round" data-src="img/winter/round_t.webp">
+                    <img src="img/winter/round_t.webp" alt="">
                 </div>
 
                 <!-- z5 卡头：完整压在最上面一层 -->
-                <div class="pile-item pile-head" data-src="img/winter/cardHead_t.png">
-                    <img src="img/winter/cardHead_t.png" alt="">
+                <div class="pile-item pile-head" data-src="img/winter/cardHead_t.webp">
+                    <img src="img/winter/cardHead_t.webp" alt="">
                 </div>
 
                 <!-- z6 椭圆贴 -->
-                <div class="pile-item pile-oval" data-src="img/winter/ovalTag_t.png">
-                    <img src="img/winter/ovalTag_t.png" alt="">
+                <div class="pile-item pile-oval" data-src="img/winter/ovalTag_t.webp">
+                    <img src="img/winter/ovalTag_t.webp" alt="">
                 </div>
             </div>
         </div>
 
                 <div class="winter-foot">
-            <img class="winter-script" src="img/season/imgseasonwinter-english.png" alt="Winter">
+            <img class="winter-script" src="img/season/imgseasonwinter-english.webp" alt="Winter">
             <p class="winter-cap">冬天安静下来。蜗牛藏起脚步蓄力，生长并未停止，<br>只是放缓节奏，静静等待下一轮新生。</p>
         </div>
 
@@ -308,7 +321,7 @@
                 <div class="paper-text" id="treeholePaper"></div>
             </div>
             <div class="typewriter-wrap">
-                <img class="typewriter-img" src="img/treehole/typewriter.png" alt="打字机" draggable="false">
+                <img class="typewriter-img" src="img/treehole/typewriter.webp" alt="打字机" draggable="false">
                 <div class="head-layer" id="headLayer"></div>
                 <div class="key-layer" id="keyLayer"></div>
             </div>
@@ -362,45 +375,45 @@
             spring: {
                 board: "board-spring",
                 items: [
-                    { src: "img/Spring1.png", w: 300, x: "4%",  y: "5%",  r: -4 },
-                    { src: "img/Spring2.png", w: 190, x: "33%", y: "46%", r: 3 },
-                    { src: "img/Spring3.png", w: 190, x: "42%", y: "2%",  r: -2 },
+                    { src: "img/Spring1.webp", w: 300, x: "4%",  y: "5%",  r: -4 },
+                    { src: "img/Spring2.webp", w: 190, x: "33%", y: "46%", r: 3 },
+                    { src: "img/Spring3.webp", w: 190, x: "42%", y: "2%",  r: -2 },
                     { src: "img/Spring4.png", w: 180, x: "63%", y: "31%",  r: 5 },
-                    { src: "img/Spring5.png", w: 150, x: "68%", y: "58%", r: -3 },
-                    { src: "img/Spring6.png", w: 175, x: "80%", y: "5%", r: 4 }
+                    { src: "img/Spring5.webp", w: 150, x: "68%", y: "58%", r: -3 },
+                    { src: "img/Spring6.webp", w: 175, x: "80%", y: "5%", r: 4 }
                 ]
             },
             summer: {
                 board: "board-summer",
                 items: [
-                    { src: "img/Summer1.png", w: 290, x: "4%",  y: "5%",  r: 2 },
-                    { src: "img/Summer2.png", w: 220, x: "33%", y: "46%", r: 3 },
-                    { src: "img/Summer3.png", w: 190, x: "42%", y: "2%",  r: -2 },
+                    { src: "img/Summer1.webp", w: 290, x: "4%",  y: "5%",  r: 2 },
+                    { src: "img/Summer2.webp", w: 220, x: "33%", y: "46%", r: 3 },
+                    { src: "img/Summer3.webp", w: 190, x: "42%", y: "2%",  r: -2 },
                     { src: "img/Summer4.png", w: 175, x: "63%", y: "31%", r: -4 },
-                    { src: "img/Summer5.png", w: 140, x: "68%", y: "58%", r: -3 },
-                    { src: "img/Summer6.png", w: 175, x: "80%", y: "5%",  r: 2 }
+                    { src: "img/Summer5.webp", w: 140, x: "68%", y: "58%", r: -3 },
+                    { src: "img/Summer6.webp", w: 175, x: "80%", y: "5%",  r: 2 }
                 ]
             },
             autumn: {
                 board: "board-autumn",
                 items: [
                     { src: "img/Autumn1.jpg", w: 295, x: "4%",  y: "5%",  r: -3 },
-                    { src: "img/Autumn2.png", w: 235, x: "33%", y: "46%", r: 3 },
-                    { src: "img/Autumn3.png", w: 190, x: "42%", y: "2%",  r: 2 },
+                    { src: "img/Autumn2.webp", w: 235, x: "33%", y: "46%", r: 3 },
+                    { src: "img/Autumn3.webp", w: 190, x: "42%", y: "2%",  r: 2 },
                     { src: "img/Autumn4.png", w: 170, x: "63%", y: "31%", r: -3 },
-                    { src: "img/Autumn5.png", w: 145, x: "68%", y: "58%", r: 2 },
-                    { src: "img/Autumn6.png", w: 175, x: "80%", y: "5%",  r: -2 }
+                    { src: "img/Autumn5.webp", w: 145, x: "68%", y: "58%", r: 2 },
+                    { src: "img/Autumn6.webp", w: 175, x: "80%", y: "5%",  r: -2 }
                 ]
             },
             winter: {
                 board: "board-winter",
                 items: [
-                    { src: "img/Winter1.jpg", w: 295, x: "4%",  y: "5%",  r: 3 },
-                    { src: "img/Winter2.png", w: 215, x: "33%", y: "46%", r: -3 },
-                    { src: "img/Winter3.png", w: 190, x: "42%", y: "2%",  r: 3 },
-                    { src: "img/Winter4.png", w: 175, x: "63%", y: "31%", r: -3 },
-                    { src: "img/Winter5.png", w: 140, x: "68%", y: "58%", r: 3 },
-                    { src: "img/Winter6.png", w: 175, x: "80%", y: "5%",  r: -2 }
+                    { src: "img/Winter1.webp", w: 295, x: "4%",  y: "5%",  r: 3 },
+                    { src: "img/Winter2.webp", w: 215, x: "33%", y: "46%", r: -3 },
+                    { src: "img/Winter3.webp", w: 190, x: "42%", y: "2%",  r: 3 },
+                    { src: "img/Winter4.webp", w: 175, x: "63%", y: "31%", r: -3 },
+                    { src: "img/Winter5.webp", w: 140, x: "68%", y: "58%", r: 3 },
+                    { src: "img/Winter6.webp", w: 175, x: "80%", y: "5%",  r: -2 }
                 ]
             }
         };
@@ -479,10 +492,10 @@
 
         /* ===== 季节转场：灰壳螺旋上色 → 像素铺满 → 文字弹出左滑 ===== */
         const SEASON_TRANSITION = {
-            spring: { shell: "img/imgspring_shell.png", word: "img/season/imgseasonspring-english.png", word_alt: "Spring", colors: ["#dfe9c9","#f3ecc6","#f6e1d7","#f7f5ef","#dbe9d5"], ink: ["#8ecf95","#c2e8b0","#4f9a5f","#a9dfae"] },
-            summer: { shell: "img/imgsummer_shell.png", word: "img/season/imgseasonsummer-english.png", word_alt: "Summer", colors: ["#e6ddf0","#dbe6f2","#f8dfe6","#f7f5ef","#d8e9ea"], ink: ["#a795e6","#cdbdf5","#7a63c9","#e0d4fa"] },
-            autumn: { shell: "img/imgautumn_shell.png", word: "img/season/imgseasonautumn-english.png", word_alt: "Autumn", colors: ["#f0e2c8","#f6e8c4","#efd8c6","#f7f5ef","#e8d6c2"], ink: ["#e8b451","#f6d97a","#cf8f2e","#f8e8b0"] },
-            winter: { shell: "img/imgwinter_shell.png", word: "img/season/imgseasonwinter-english.png", word_alt: "Winter", colors: ["#dfe9f5","#eef3fa","#f7f5ef","#e6e6f2","#d5e2ef"], ink: ["#7fb0e4","#c3ddf7","#4d7fc0","#dcebfb"] }
+            spring: { shell: "img/imgspring_shell.webp", word: "img/season/imgseasonspring-english.webp", word_alt: "Spring", colors: ["#dfe9c9","#f3ecc6","#f6e1d7","#f7f5ef","#dbe9d5"], ink: ["#8ecf95","#c2e8b0","#4f9a5f","#a9dfae"] },
+            summer: { shell: "img/imgsummer_shell.webp", word: "img/season/imgseasonsummer-english.png", word_alt: "Summer", colors: ["#e6ddf0","#dbe6f2","#f8dfe6","#f7f5ef","#d8e9ea"], ink: ["#a795e6","#cdbdf5","#7a63c9","#e0d4fa"] },
+            autumn: { shell: "img/imgautumn_shell.webp", word: "img/season/imgseasonautumn-english.png", word_alt: "Autumn", colors: ["#f0e2c8","#f6e8c4","#efd8c6","#f7f5ef","#e8d6c2"], ink: ["#e8b451","#f6d97a","#cf8f2e","#f8e8b0"] },
+            winter: { shell: "img/imgwinter_shell.webp", word: "img/season/imgseasonwinter-english.webp", word_alt: "Winter", colors: ["#dfe9f5","#eef3fa","#f7f5ef","#e6e6f2","#d5e2ef"], ink: ["#7fb0e4","#c3ddf7","#4d7fc0","#dcebfb"] }
         };
 
         /* 提前把四张花体字图预热，切到哪季都不用等 */
@@ -583,6 +596,16 @@
         function playSeasonTransition(name) {
             const cfg = SEASON_TRANSITION[name];
             if (!cfg) { showDetail(name); return; }
+
+            /* 转场期间提前准备目标季节资源，避免进入详情后才开始下载 */
+            if (pages[name]) {
+                pages[name].querySelectorAll('img').forEach(function (img) {
+                    img.loading = 'eager';
+                    img.decoding = 'auto';
+                });
+                const targetVideo = pages[name].querySelector('video');
+                if (targetVideo) targetVideo.preload = 'auto';
+            }
 
             /* 转场一开始就把上一季的音乐收掉，这五秒里只留转场自己的掉落声 */
             if (window.__seasonBgm) window.__seasonBgm.stop(360);
@@ -802,11 +825,11 @@
 
         /* 四周的同款物件：位置 / 尺寸 / 与中间对应物品的连接点 */
         const WINTER_SATS = [
-            { k: 'poster', src: 'img/Winter1.jpg', anim: 'img/winter/winter-snow.webp', x: 240,  y: 340, w: 226, h: 319, ax: 726,  ay: 216 },
-            { k: 'head',   src: 'img/winter/cardHead_t.png',     x: 1395, y: 31,  w: 178, h: 377, ax: 1184, ay: 420 },
-            { k: 'round',  src: 'img/winter/round_t.png',        x: 1690, y: 392, w: 178, h: 184, ax: 1284, ay: 570 },
-            { k: 'oval',   src: 'img/winter/ovalTag_t.png',      x: 1460, y: 582, w: 190, h: 92,  ax: 1300, ay: 754 },
-            { k: 'cal',    src: 'img/winter/stampCal_t.png',     x: 1330, y: 762, w: 140, h: 184, ax: 1186, ay: 820 }
+            { k: 'poster', src: 'img/Winter1.webp', anim: 'img/winter/winter-snow.webp', x: 240,  y: 340, w: 226, h: 319, ax: 726,  ay: 216 },
+            { k: 'head',   src: 'img/winter/cardHead_t.webp',     x: 1395, y: 31,  w: 178, h: 377, ax: 1184, ay: 420 },
+            { k: 'round',  src: 'img/winter/round_t.webp',        x: 1690, y: 392, w: 178, h: 184, ax: 1284, ay: 570 },
+            { k: 'oval',   src: 'img/winter/ovalTag_t.webp',      x: 1460, y: 582, w: 190, h: 92,  ax: 1300, ay: 754 },
+            { k: 'cal',    src: 'img/winter/stampCal_t.webp',     x: 1330, y: 762, w: 140, h: 184, ax: 1186, ay: 820 }
         ];
         const winterLines = {};
 
@@ -930,11 +953,11 @@
 
         /* 秋天的同款副本：海报在右上，其余在左侧，形成与冬天相反的放射 */
         const AUTUMN_SATS = [
-            { k: 'head',   src: 'img/autumn/cardHead_t.png',  x: 310,  y: 85,  w: 178, h: 384, ax: 772,  ay: 430 },
-            { k: 'round',  src: 'img/autumn/round_t.png',     x: 100,  y: 415, w: 178, h: 185, ax: 670,  ay: 620 },
-            { k: 'oval',   src: 'img/autumn/ovalTag_t.png',   x: 275,  y: 615, w: 190, h: 92,  ax: 658,  ay: 760 },
-            { k: 'cal',    src: 'img/autumn/stampCal_t.png',  x: 400,  y: 780, w: 145, h: 191, ax: 755,  ay: 860 },
-            { k: 'poster', src: 'img/Autumn1.jpg', anim: 'img/autumn/autumn-fall.webp', x: 1450, y: 255, w: 226, h: 319, ax: 1264, ay: 240 }
+            { k: 'head',   src: 'img/autumn/cardHead_t.webp',  x: 310,  y: 85,  w: 178, h: 384, ax: 772,  ay: 430 },
+            { k: 'round',  src: 'img/autumn/round_t.webp',     x: 100,  y: 415, w: 178, h: 185, ax: 670,  ay: 620 },
+            { k: 'oval',   src: 'img/autumn/ovalTag_t.webp',   x: 275,  y: 615, w: 190, h: 92,  ax: 658,  ay: 760 },
+            { k: 'cal',    src: 'img/autumn/stampCal_t.webp',  x: 400,  y: 780, w: 145, h: 191, ax: 755,  ay: 860 },
+            { k: 'poster', src: 'img/Autumn1.jpg', anim: 'img/autumn/autumn-fall.webp?v=20261223anim', x: 1450, y: 255, w: 226, h: 319, ax: 1264, ay: 240 }
         ];
         const autumnLines = {};
 
@@ -1054,11 +1077,11 @@
 
         /* 夏天的同款副本：海报单独在左，其余四件在素材堆右侧一列（冬天的镜像） */
         const SUMMER_SATS = [
-            { k: 'head',   src: 'img/summer/cardHead_t.png',  x: 1395, y: 88,  w: 178, h: 384, ax: 1253, ay: 420 },
-            { k: 'round',  src: 'img/summer/round_t.png',     x: 1457, y: 429, w: 178, h: 185, ax: 1311, ay: 596 },
+            { k: 'head',   src: 'img/summer/cardHead_t.webp',  x: 1395, y: 88,  w: 178, h: 384, ax: 1253, ay: 420 },
+            { k: 'round',  src: 'img/summer/round_t.webp',     x: 1457, y: 429, w: 178, h: 185, ax: 1311, ay: 596 },
             { k: 'oval',   src: 'img/summer/ovalTag_t.png',   x: 1478, y: 620, w: 190, h: 92,  ax: 1310, ay: 731 },
-            { k: 'cal',    src: 'img/summer/stampCal_t.png',  x: 1462, y: 762, w: 145, h: 191, ax: 1224, ay: 770 },
-            { k: 'poster', src: 'img/Summer1.png', anim: 'img/summer/summer-video.webp', x: 145,  y: 320, w: 226, h: 319, ax: 700,  ay: 400 }
+            { k: 'cal',    src: 'img/summer/stampCal_t.webp',  x: 1462, y: 762, w: 145, h: 191, ax: 1224, ay: 770 },
+            { k: 'poster', src: 'img/Summer1.webp', anim: 'img/summer/summer-video.webp', x: 145,  y: 320, w: 226, h: 319, ax: 700,  ay: 400 }
         ];
         const summerLines = {};
 
@@ -1179,11 +1202,11 @@
 
         /* 春天的同款副本：四件在左一列，海报单独在右（夏天的镜像） */
         const SPRING_SATS = [
-            { k: 'head',   src: 'img/spring/cardHead_t.png',  x: 400,  y: 95,  w: 178, h: 375, ax: 720, ay: 470 },
-            { k: 'round',  src: 'img/spring/round_t.png',     x: 113,  y: 470, w: 178, h: 184, ax: 725, ay: 600 },
+            { k: 'head',   src: 'img/spring/cardHead_t.webp',  x: 400,  y: 95,  w: 178, h: 375, ax: 720, ay: 470 },
+            { k: 'round',  src: 'img/spring/round_t.webp',     x: 113,  y: 470, w: 178, h: 184, ax: 725, ay: 600 },
             { k: 'oval',   src: 'img/spring/ovalTag_t.png',   x: 309,  y: 663, w: 190, h: 93,  ax: 711, ay: 700 },
-            { k: 'cal',    src: 'img/spring/stampCal_t.png',  x: 422,  y: 794, w: 145, h: 190, ax: 800, ay: 780 },
-            { k: 'poster', src: 'img/Spring1.png', anim: 'img/spring/spring-grow.webp', x: 1411, y: 104, w: 226, h: 320, ax: 940, ay: 490 }
+            { k: 'cal',    src: 'img/spring/stampCal_t.webp',  x: 422,  y: 794, w: 145, h: 190, ax: 800, ay: 780 },
+            { k: 'poster', src: 'img/Spring1.webp', anim: 'img/spring/spring-grow.webp?v=20261223anim', x: 1411, y: 104, w: 226, h: 320, ax: 940, ay: 490 }
         ];
         const springLines = {};
 
@@ -2897,10 +2920,10 @@
             const MAIL_KEY = 'snail_mailbox_v1';
             const SEASON_NAME = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
             const SEASON_IMG = {
-                spring: 'img/season/tight/snail-spring.png',
-                summer: 'img/season/tight/snail-summer.png',
-                autumn: 'img/season/tight/snail-autumn.png',
-                winter: 'img/season/tight/snail-winter.png'
+                spring: 'img/season/tight/snail-spring.webp',
+                summer: 'img/season/tight/snail-summer.webp',
+                autumn: 'img/season/tight/snail-autumn.webp',
+                winter: 'img/season/tight/snail-winter.webp'
             };
 
             let mode = 'save';
@@ -3120,7 +3143,7 @@
                 const flyEnv = $('mfFlyingEnv');
                 if (flyEnv) flyEnv.classList.remove('is-flying');
                 const flyDoor = $('mfFlyDoor');
-                if (flyDoor) { flyDoor.src = 'img/treehole/door-open.png'; flyDoor.style.opacity = ''; }
+                if (flyDoor) { flyDoor.src = 'img/treehole/door-open.webp'; flyDoor.style.opacity = ''; }
                 const handle = $('mfSealHandle');
                 if (handle) handle.classList.remove('is-hidden');
                 const doorOpen = $('mfDoorOpen'), doorClosed = $('mfDoorClosed');
@@ -3390,7 +3413,7 @@
                 const flyDoor = $('mfFlyDoor');
                 flyDoor.style.transition = 'opacity 450ms ease';
                 flyDoor.style.opacity = '1';
-                flyDoor.src = 'img/treehole/door-open.png';
+                flyDoor.src = 'img/treehole/door-open.webp';
                 flyEnv.classList.remove('is-flying');
                 void flyEnv.offsetWidth;
                 later(function () {
@@ -3403,7 +3426,7 @@
                     sfxClose();
                     $('mfFlyTip').textContent = '门轻轻关上了';
                     later(function () {
-                        flyDoor.src = 'img/treehole/door-closed.png';
+                        flyDoor.src = 'img/treehole/door-closed.webp';
                         flyDoor.style.opacity = '1';
                     }, 450);
                 }, 1750);
@@ -3681,19 +3704,19 @@
                 <p class="mf-sub">它会替你把信送进树洞</p>
                 <div class="mf-snails">
                     <button class="mf-snail" data-season="spring" type="button">
-                        <img src="img/season/tight/snail-spring.png" alt="春蜗牛">
+                        <img src="img/season/tight/snail-spring.webp" alt="春蜗牛">
                         <span>春 · 新芽</span>
                     </button>
                     <button class="mf-snail" data-season="summer" type="button">
-                        <img src="img/season/tight/snail-summer.png" alt="夏蜗牛">
+                        <img src="img/season/tight/snail-summer.webp" alt="夏蜗牛">
                         <span>夏 · 繁花</span>
                     </button>
                     <button class="mf-snail" data-season="autumn" type="button">
-                        <img src="img/season/tight/snail-autumn.png" alt="秋蜗牛">
+                        <img src="img/season/tight/snail-autumn.webp" alt="秋蜗牛">
                         <span>秋 · 落叶</span>
                     </button>
                     <button class="mf-snail" data-season="winter" type="button">
-                        <img src="img/season/tight/snail-winter.png" alt="冬蜗牛">
+                        <img src="img/season/tight/snail-winter.webp" alt="冬蜗牛">
                         <span>冬 · 落雪</span>
                     </button>
                 </div>
@@ -3703,8 +3726,8 @@
         <!-- 第二步：蜗牛敲门 + 问话 -->
         <div class="mf-step" data-step="knock">
             <div class="mf-scene" id="mfScene">
-                <img class="mf-door mf-door-closed" id="mfDoorClosed" src="img/treehole/door-closed.png" alt="树洞门">
-                <img class="mf-door mf-door-open" id="mfDoorOpen" src="img/treehole/door-open.png" alt="打开的树洞门">
+                <img class="mf-door mf-door-closed" id="mfDoorClosed" src="img/treehole/door-closed.webp" alt="树洞门">
+                <img class="mf-door mf-door-open" id="mfDoorOpen" src="img/treehole/door-open.webp" alt="打开的树洞门">
                 <img class="mf-snail-actor" id="mfSnailActor" src="" alt="蜗牛信使">
                 <div class="mf-bubble" id="mfBubble">
                     <p class="mf-bubble-text" id="mfBubbleText"></p>
@@ -3746,14 +3769,14 @@
         <div class="mf-step" data-step="seal">
             <div class="mf-seal-stage">
                 <div class="mf-envelope" id="mfEnvelope">
-                    <img class="mf-env-img" src="img/treehole/envelope-new.png" alt="信封">
+                    <img class="mf-env-img" src="img/treehole/envelope-new.webp" alt="信封">
                     <div class="mf-letter" id="mfLetter">
                         <p id="mfLetterText"></p>
                     </div>
                     <div class="mf-seal-track" id="mfSealTrack">
                         <div class="mf-seal-handle" id="mfSealHandle"><span>→</span></div>
                         <div class="mf-seal-strip" id="mfSealStrip">
-                            <img src="img/treehole/seal-strip-clean.png" alt="封口胶条">
+                            <img src="img/treehole/seal-strip-clean.webp" alt="封口胶条">
                         </div>
                     </div>
                     <div class="mf-seal-tip" id="mfSealTip">按住胶条，从左往右滑，把信封粘好</div>
@@ -3764,9 +3787,9 @@
         <!-- 第五步（存）：信封飞进树洞门 -->
         <div class="mf-step" data-step="fly">
             <div class="mf-fly-scene">
-                <img class="mf-door mf-fly-door" id="mfFlyDoor" src="img/treehole/door-open.png" alt="树洞">
+                <img class="mf-door mf-fly-door" id="mfFlyDoor" src="img/treehole/door-open.webp" alt="树洞">
                 <div class="mf-flying-env" id="mfFlyingEnv">
-                    <img src="img/treehole/envelope-sealed.png" alt="信封">
+                    <img src="img/treehole/envelope-sealed.webp" alt="信封">
                 </div>
                 <p class="mf-fly-tip" id="mfFlyTip">信正在送进树洞…</p>
             </div>
@@ -3787,11 +3810,11 @@
         <div class="mf-step" data-step="open">
             <div class="mf-open-stage">
                 <div class="mf-open-env" id="mfOpenEnv">
-                    <img class="mf-open-env-img" src="img/treehole/envelope-new.png" alt="信封">
+                    <img class="mf-open-env-img" src="img/treehole/envelope-new.webp" alt="信封">
                     <div class="mf-seal-track mf-open-track" id="mfOpenTrack">
                         <div class="mf-seal-handle mf-open-handle" id="mfOpenHandle"><span>→</span></div>
                         <div class="mf-seal-strip mf-open-strip" id="mfOpenStrip">
-                            <img src="img/treehole/seal-strip-clean.png" alt="封口胶条">
+                            <img src="img/treehole/seal-strip-clean.webp" alt="封口胶条">
                         </div>
                     </div>
                 </div>
