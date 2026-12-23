@@ -1,0 +1,3829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蜗迹 · 慢生长</title>
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Great+Vibes&display=swap">
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap">
+    <link rel="stylesheet" href="style.css?v=20261212d30">
+</head>
+<body>
+
+    <button class="sound-toggle" id="soundToggle" type="button" aria-label="声音开关">
+        <svg class="ico-on" viewBox="0 0 24 24"><path d="M4 9.2v5.6h3.6L12.8 19V5L7.6 9.2H4z"/><path d="M16.2 8.6a5 5 0 0 1 0 6.8"/><path d="M18.8 6a8.6 8.6 0 0 1 0 12"/></svg>
+        <svg class="ico-off" viewBox="0 0 24 24"><path d="M4 9.2v5.6h3.6L12.8 19V5L7.6 9.2H4z"/><path d="M16.4 9.4l4.2 5.2"/><path d="M20.6 9.4l-4.2 5.2"/></svg>
+    </button>
+
+    <!-- 开场：作者的话 -->
+    <section class="intro" id="intro">
+        <img class="intro-frame" src="img/season/flower-bg.png" alt="">
+        <canvas class="intro-water" id="introWater"></canvas>
+        <div class="intro-inner">
+            <div class="intro-text" id="introText"></div>
+            <button class="enter-btn intro-next" id="introNext" onclick="introNextStep()">下一页</button>
+            <p class="intro-tip" id="introTip">轻点一下</p>
+        </div>
+    </section>
+
+    <!-- 首页封面 -->
+    <section class="home" style="display:none">
+        <video class="home-video" src="img/WeChat_20261208093829.mp4" poster="img/home-final.png" autoplay muted playsinline></video>
+        <img class="home-static" src="img/home-final.png" alt="定格背景">
+        <div class="home-content">
+            <img class="title-img" src="img/snail-title.png" alt="Snail Trace">
+            <p>蜗牛·慢生长。像蜗牛一样，一步一步留下自己的痕迹，在春夏秋冬里安静地舒展、沉淀、蓄力。</p>
+            <button class="enter-btn" onclick="goToSeasonSelect()">进入四季</button>
+        </div>
+    </section>
+
+    <!-- 四季选择页面 -->
+    <section class="season-select">
+        <img class="season-frame" src="img/season/flower-bg.png" alt="">
+        <canvas class="season-water" id="seasonWater"></canvas>
+        <div class="season-inner">
+            <img class="four-title" src="img/season/imgseasonfour-seasons-title.png" alt="Four Seasons">
+            <p class="four-sub">点击一只蜗牛，走进属于这个季节的作品</p>
+            <div class="card-wrap">
+                <div class="card" onclick="goToDetail('spring')">
+                    <img class="card-snail" src="img/season/tight/snail-spring.png" alt="春蜗牛">
+                    <div class="card-text">
+                        <div class="card-cn">春</div>
+                        <div class="card-sub">
+                            <img class="card-en" src="img/season/imgseasonspring-english.png" alt="Spring">
+                            <span class="card-dot">·</span>
+                            <span class="card-word">萌发</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="goToDetail('summer')">
+                    <img class="card-snail" src="img/season/tight/snail-summer.png" alt="夏蜗牛">
+                    <div class="card-text">
+                        <div class="card-cn">夏</div>
+                        <div class="card-sub">
+                            <img class="card-en" src="img/season/imgseasonsummer-english.png" alt="Summer">
+                            <span class="card-dot">·</span>
+                            <span class="card-word">舒展</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="goToDetail('autumn')">
+                    <img class="card-snail" src="img/season/tight/snail-autumn.png" alt="秋蜗牛">
+                    <div class="card-text">
+                        <div class="card-cn">秋</div>
+                        <div class="card-sub">
+                            <img class="card-en" src="img/season/imgseasonautumn-english.png" alt="Autumn">
+                            <span class="card-dot">·</span>
+                            <span class="card-word">沉淀</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="goToDetail('winter')">
+                    <img class="card-snail" src="img/season/tight/snail-winter.png" alt="冬蜗牛">
+                    <div class="card-text">
+                        <div class="card-cn">冬</div>
+                        <div class="card-sub">
+                            <img class="card-en" src="img/season/imgseasonwinter-english.png" alt="Winter">
+                            <span class="card-dot">·</span>
+                            <span class="card-word">蓄力</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="season-actions">
+                <button class="enter-btn season-back" onclick="goHome()">返回首页</button>
+                <button class="enter-btn season-back season-treehole" onclick="goToTreehole()">走进树洞</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 春天详情页 -->
+    <section class="detail-page spring-page">
+        <video class="spring-bg" autoplay loop muted playsinline>
+            <source src="img/spring.mp4?v=20261209a" type="video/mp4">
+        </video>
+        <div class="winter-stage" id="springStage">
+            <div class="spring-pile" id="springPile">
+
+                <canvas id="springLinks" width="1908" height="1030" style="position:absolute;left:0;top:0;width:1908px;height:1030px;z-index:0;pointer-events:none;"></canvas>
+
+                <!-- z1 海报 -->
+                <img class="pile-item pile-poster" src="img/Spring1.png" alt="春天作品" data-src="img/spring/spring-grow.webp">
+
+                <!-- z3 邮票日历 -->
+                <div class="pile-item pile-cal" data-src="img/spring/stampCal_t.png">
+                    <img src="img/spring/stampCal_t.png" alt="">
+                </div>
+
+                <!-- z6 蝴蝶结 -->
+                <img class="pile-bow" src="img/winter/bow_hi.png" alt="">
+
+                <!-- z4 圆贴 -->
+                <div class="pile-item pile-round" data-src="img/spring/round_t.png">
+                    <img src="img/spring/round_t.png" alt="">
+                </div>
+
+                <!-- z2 卡头 -->
+                <div class="pile-item pile-head" data-src="img/spring/cardHead_t.png">
+                    <img src="img/spring/cardHead_t.png" alt="">
+                </div>
+
+                <!-- z5 椭圆贴 -->
+                <div class="pile-item pile-oval" data-src="img/spring/ovalTag_t.png">
+                    <img src="img/spring/ovalTag_t.png" alt="">
+                </div>
+            </div>
+        </div>
+
+        <div class="autumn-foot">
+            <img class="winter-script" src="img/season/imgseasonspring-english.png" alt="Spring">
+            <p class="winter-cap">春天唤醒万物。蜗牛从藏身之处慢慢爬出，一步一步往前走，<br>在和风与新芽里，温柔地开始生长。</p>
+        </div>
+
+        <div class="winter-nav">
+            <button class="back-btn pill" onclick="goToSeasonSelect()">← 回到四季</button>
+            <button class="back-btn pill" onclick="goToDetail('summer')">下一站 · 夏 →</button>
+        </div>
+    </section>
+
+    <!-- 夏天详情页 -->
+    <section class="detail-page spring-page summer-page">
+        <video class="spring-bg" autoplay loop muted playsinline>
+            <source src="img/summer.mp4" type="video/mp4">
+        </video>
+
+        <div class="winter-stage" id="summerStage">
+            <div class="summer-pile" id="summerPile">
+
+                <canvas id="summerLinks" width="1908" height="1030" style="position:absolute;left:0;top:0;width:1908px;height:1030px;z-index:0;pointer-events:none;"></canvas>
+
+                <!-- z1 海报 -->
+                <img class="pile-item pile-poster" src="img/Summer1.png" alt="夏天作品" data-src="img/summer/summer-video.webp">
+
+                <!-- z3 邮票日历 -->
+                <div class="pile-item pile-cal" data-src="img/summer/stampCal_t.png">
+                    <img src="img/summer/stampCal_t.png" alt="">
+                </div>
+
+                <!-- z6 蝴蝶结 -->
+                <img class="pile-bow" src="img/winter/bow_hi.png" alt="">
+
+                <!-- z4 圆贴 -->
+                <div class="pile-item pile-round" data-src="img/summer/round_t.png">
+                    <img src="img/summer/round_t.png" alt="">
+                </div>
+
+                <!-- z2 卡头 -->
+                <div class="pile-item pile-head" data-src="img/summer/cardHead_t.png">
+                    <img src="img/summer/cardHead_t.png" alt="">
+                </div>
+
+                <!-- z5 椭圆贴 -->
+                <div class="pile-item pile-oval" data-src="img/summer/ovalTag_t.png">
+                    <img src="img/summer/ovalTag_t.png" alt="">
+                </div>
+            </div>
+        </div>
+
+        <div class="winter-foot">
+            <img class="winter-script" src="img/season/imgseasonsummer-english.png" alt="Summer">
+            <p class="winter-cap">盛夏携着暖阳与柔风到来。蜗牛缓缓爬过温热的叶片，不慌不忙，<br>在明亮的光线里自在舒展。</p>
+        </div>
+
+        <div class="winter-nav">
+            <button class="back-btn pill" onclick="goToSeasonSelect()">← 回到四季</button>
+            <button class="back-btn pill" onclick="goToDetail('autumn')">下一站 · 秋 →</button>
+        </div>
+    </section>
+
+    <!-- 秋天详情页 -->
+    <section class="detail-page spring-page autumn-page">
+        <video class="spring-bg" autoplay loop muted playsinline>
+            <source src="img/autumn.mp4" type="video/mp4">
+        </video>
+
+        <div class="winter-stage" id="autumnStage">
+            <div class="autumn-pile" id="autumnPile">
+
+                <canvas id="autumnLinks" width="1908" height="1030" style="position:absolute;left:0;top:0;width:1908px;height:1030px;z-index:0;pointer-events:none;"></canvas>
+
+                <!-- z1 海报 -->
+                <img class="pile-item pile-poster" src="img/Autumn1.jpg" alt="秋天作品" data-src="img/autumn/autumn-fall.webp">
+
+                <!-- z3 邮票日历 -->
+                <div class="pile-item pile-cal" data-src="img/autumn/stampCal_t.png">
+                    <img src="img/autumn/stampCal_t.png" alt="">
+                </div>
+
+                <!-- z6 蝴蝶结 -->
+                <img class="pile-bow" src="img/winter/bow_hi.png" alt="">
+
+                <!-- z4 圆贴 -->
+                <div class="pile-item pile-round" data-src="img/autumn/round_t.png">
+                    <img src="img/autumn/round_t.png" alt="">
+                </div>
+
+                <!-- z2 卡头 -->
+                <div class="pile-item pile-head" data-src="img/autumn/cardHead_t.png">
+                    <img src="img/autumn/cardHead_t.png" alt="">
+                </div>
+
+                <!-- z5 椭圆贴 -->
+                <div class="pile-item pile-oval" data-src="img/autumn/ovalTag_t.png">
+                    <img src="img/autumn/ovalTag_t.png" alt="">
+                </div>
+            </div>
+        </div>
+
+        <div class="autumn-foot">
+            <img class="winter-script" src="img/season/imgseasonautumn-english.png" alt="Autumn">
+            <p class="winter-cap">秋天把世界晕成温柔暖色。蜗牛在落叶之间缓缓漫游，<br>收集安宁，慢慢沉淀，以自己的方式继续生长。</p>
+        </div>
+
+        <div class="winter-nav">
+            <button class="back-btn pill" onclick="goToSeasonSelect()">← 回到四季</button>
+            <button class="back-btn pill" onclick="goToDetail('winter')">下一站 · 冬 →</button>
+        </div>
+    </section>
+
+    <!-- 冬天详情页：拼贴式作品墙 -->
+    <section class="detail-page spring-page winter-page">
+        <video class="spring-bg" autoplay loop muted playsinline>
+            <source src="img/winter.mp4" type="video/mp4">
+        </video>
+
+<div class="winter-stage" id="winterStage">
+            <div class="winter-pile" id="winterPile">
+
+                <!-- z0 放射细线层：连向四周可拖动的同款物件 -->
+                <canvas class="winter-links" id="winterLinks" width="1908" height="1030" style="position:absolute;left:0;top:0;width:1908px;height:1030px;z-index:0;pointer-events:none;"></canvas>
+
+                <!-- z1 海报：垫在最底下 -->
+                <img class="pile-item pile-poster" src="img/Winter1.jpg" alt="冬天作品" data-src="img/winter/winter-snow.webp">
+
+                <!-- z2 邮票日历：压在海报上 -->
+                <div class="pile-item pile-cal" data-src="img/winter/stampCal_t.png">
+                    <img src="img/winter/stampCal_t.png" alt="">
+                </div>
+
+                <!-- z6 双线蝴蝶结：整张图压在最上层，把素材包起来 -->
+                <img class="pile-bow" src="img/winter/bow_hi.png" alt="">
+
+                <!-- z4 圆贴 -->
+                <div class="pile-item pile-round" data-src="img/winter/round_t.png">
+                    <img src="img/winter/round_t.png" alt="">
+                </div>
+
+                <!-- z5 卡头：完整压在最上面一层 -->
+                <div class="pile-item pile-head" data-src="img/winter/cardHead_t.png">
+                    <img src="img/winter/cardHead_t.png" alt="">
+                </div>
+
+                <!-- z6 椭圆贴 -->
+                <div class="pile-item pile-oval" data-src="img/winter/ovalTag_t.png">
+                    <img src="img/winter/ovalTag_t.png" alt="">
+                </div>
+            </div>
+        </div>
+
+                <div class="winter-foot">
+            <img class="winter-script" src="img/season/imgseasonwinter-english.png" alt="Winter">
+            <p class="winter-cap">冬天安静下来。蜗牛藏起脚步蓄力，生长并未停止，<br>只是放缓节奏，静静等待下一轮新生。</p>
+        </div>
+
+        <div class="winter-nav">
+            <button class="back-btn pill" onclick="goToSeasonSelect()">← 回到四季</button>
+            <button class="back-btn pill" onclick="goToDetail('autumn')">← 上一站 · 秋</button>
+            <button class="back-btn pill go-treehole" onclick="goToTreehole()">写下心里的话 →</button>
+        </div>
+    </section>
+
+    <!-- 树洞：打字机，把没说出口的话打在纸上 -->
+    <section class="treehole" id="treehole">
+        <canvas class="treehole-flow" id="treeholeFlow"></canvas>
+        <div class="treehole-danmaku" id="treeholeDanmaku"></div>
+
+        <div class="treehole-stage">
+            <div class="paper-scroll">
+                <div class="paper-text" id="treeholePaper"></div>
+            </div>
+            <div class="typewriter-wrap">
+                <img class="typewriter-img" src="img/treehole/typewriter.png" alt="打字机" draggable="false">
+                <div class="head-layer" id="headLayer"></div>
+                <div class="key-layer" id="keyLayer"></div>
+            </div>
+        </div>
+
+        <p class="treehole-hint">
+            <span class="hint-main">敲键盘，把心里的话打在纸上</span>
+            <span class="hint-sub">按 <b>回车</b> 寄出 · 按 <b>Esc</b> 离开</span>
+        </p>
+
+        <div class="treehole-actions">
+            <button class="tk-action" id="tkCastBtn" type="button">发弹幕</button>
+            <button class="tk-action tk-action-mail" id="tkSaveBtn" type="button">存信箱</button>
+            <button class="tk-action tk-action-mail" id="tkLoadBtn" type="button">取信</button>
+        </div>
+
+        <div class="winter-nav treehole-nav">
+            <button class="back-btn pill" onclick="leaveTreehole('winter')">← 回到冬天</button>
+            <button class="back-btn pill" onclick="leaveTreehole('season')">← 回到四季</button>
+        </div>
+
+        <textarea id="treeholeInput" class="treehole-input" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="树洞输入"></textarea>
+    </section>
+
+    <!-- 点击放大的大图层 -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="放大预览">
+    </div>
+
+    <!-- 季节转场：灰壳螺旋上色 → 像素块铺满 → 花体字弹出左滑 → 作品页 -->
+    <div class="season-transition" id="seasonTransition">
+        <div class="shell-wrap" id="shellWrap">
+            <img class="shell-img shell-gray" id="shellGray" src="" alt="">
+            <img class="shell-img shell-color" id="shellColor" src="" alt="">
+        </div>
+        <div class="pixel-container" id="pixelContainer"></div>
+        <div class="season-text" id="seasonText">
+            <div class="st-word">
+                <canvas class="st-word-canvas" id="stWordCanvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ===== 每个季节的作品配置 =====
+           src：图片路径
+           w：图片宽度（像素）
+           x / y：初始位置（百分比）
+           r：旋转角度 */
+        const SEASONS = {
+            spring: {
+                board: "board-spring",
+                items: [
+                    { src: "img/Spring1.png", w: 300, x: "4%",  y: "5%",  r: -4 },
+                    { src: "img/Spring2.png", w: 190, x: "33%", y: "46%", r: 3 },
+                    { src: "img/Spring3.png", w: 190, x: "42%", y: "2%",  r: -2 },
+                    { src: "img/Spring4.png", w: 180, x: "63%", y: "31%",  r: 5 },
+                    { src: "img/Spring5.png", w: 150, x: "68%", y: "58%", r: -3 },
+                    { src: "img/Spring6.png", w: 175, x: "80%", y: "5%", r: 4 }
+                ]
+            },
+            summer: {
+                board: "board-summer",
+                items: [
+                    { src: "img/Summer1.png", w: 290, x: "4%",  y: "5%",  r: 2 },
+                    { src: "img/Summer2.png", w: 220, x: "33%", y: "46%", r: 3 },
+                    { src: "img/Summer3.png", w: 190, x: "42%", y: "2%",  r: -2 },
+                    { src: "img/Summer4.png", w: 175, x: "63%", y: "31%", r: -4 },
+                    { src: "img/Summer5.png", w: 140, x: "68%", y: "58%", r: -3 },
+                    { src: "img/Summer6.png", w: 175, x: "80%", y: "5%",  r: 2 }
+                ]
+            },
+            autumn: {
+                board: "board-autumn",
+                items: [
+                    { src: "img/Autumn1.jpg", w: 295, x: "4%",  y: "5%",  r: -3 },
+                    { src: "img/Autumn2.png", w: 235, x: "33%", y: "46%", r: 3 },
+                    { src: "img/Autumn3.png", w: 190, x: "42%", y: "2%",  r: 2 },
+                    { src: "img/Autumn4.png", w: 170, x: "63%", y: "31%", r: -3 },
+                    { src: "img/Autumn5.png", w: 145, x: "68%", y: "58%", r: 2 },
+                    { src: "img/Autumn6.png", w: 175, x: "80%", y: "5%",  r: -2 }
+                ]
+            },
+            winter: {
+                board: "board-winter",
+                items: [
+                    { src: "img/Winter1.jpg", w: 295, x: "4%",  y: "5%",  r: 3 },
+                    { src: "img/Winter2.png", w: 215, x: "33%", y: "46%", r: -3 },
+                    { src: "img/Winter3.png", w: 190, x: "42%", y: "2%",  r: 3 },
+                    { src: "img/Winter4.png", w: 175, x: "63%", y: "31%", r: -3 },
+                    { src: "img/Winter5.png", w: 140, x: "68%", y: "58%", r: 3 },
+                    { src: "img/Winter6.png", w: 175, x: "80%", y: "5%",  r: -2 }
+                ]
+            }
+        };
+
+        const home = document.querySelector(".home");
+        const seasonSelect = document.querySelector(".season-select");
+        const pages = {
+            spring: document.querySelector(".spring-page"),
+            summer: document.querySelector(".summer-page"),
+            autumn: document.querySelector(".autumn-page"),
+            winter: document.querySelector(".winter-page")
+        };
+
+        function hideAll() {
+            document.body.classList.remove('on-season');
+            const introEl = document.querySelector('.intro');
+            if (introEl) introEl.style.display = 'none';
+            if (window.__introType) window.__introType.stop();
+            if (window.__ambient) window.__ambient.stop();
+            home.style.display = "none";
+            seasonSelect.style.display = "none";
+            Object.values(pages).forEach(p => {
+                p.style.display = "none";
+                const v = p.querySelector("video");
+                if (v) v.pause();
+            });
+            const th = document.querySelector(".treehole");
+            if (th) {
+                th.style.display = "none";
+                th.classList.remove("is-in");
+            }
+            if (window.__treehole) window.__treehole.leave();
+        }
+
+        function goHome() {
+            hideAll();
+            home.style.display = "flex";
+            if (window.__seasonBgm) window.__seasonBgm.stop(500);
+            if (window.__homeBgm) window.__homeBgm.restart();
+        }
+        function goToSeasonSelect() {
+            hideAll();
+            seasonSelect.style.display = "flex";
+            document.body.classList.add('on-season');
+            if (window.__seasonBgm) window.__seasonBgm.stop(500);
+            if (window.__homeBgm) window.__homeBgm.stop(0.6);
+        }
+
+        function goToTreehole() {
+            hideAll();
+            const th = document.getElementById('treehole');
+            if (!th) return;
+            th.style.display = 'flex';
+            document.body.classList.add('on-season');
+            if (window.__seasonBgm) window.__seasonBgm.stop(420);
+            if (window.__homeBgm) window.__homeBgm.stop(0.5);
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () { th.classList.add('is-in'); });
+            });
+            if (window.__treehole) window.__treehole.enter();
+        }
+
+        function leaveTreehole(target) {
+            const th = document.getElementById('treehole');
+            if (!th) {
+                if (target === 'season') goToSeasonSelect(); else showDetail('winter');
+                return;
+            }
+            th.classList.remove('is-in');
+            if (window.__treehole) window.__treehole.leave();
+            setTimeout(function () {
+                if (target === 'season') goToSeasonSelect();
+                else showDetail('winter');
+            }, 460);
+        }
+
+        /* ===== 季节转场：灰壳螺旋上色 → 像素铺满 → 文字弹出左滑 ===== */
+        const SEASON_TRANSITION = {
+            spring: { shell: "img/imgspring_shell.png", word: "img/season/imgseasonspring-english.png", word_alt: "Spring", colors: ["#dfe9c9","#f3ecc6","#f6e1d7","#f7f5ef","#dbe9d5"], ink: ["#8ecf95","#c2e8b0","#4f9a5f","#a9dfae"] },
+            summer: { shell: "img/imgsummer_shell.png", word: "img/season/imgseasonsummer-english.png", word_alt: "Summer", colors: ["#e6ddf0","#dbe6f2","#f8dfe6","#f7f5ef","#d8e9ea"], ink: ["#a795e6","#cdbdf5","#7a63c9","#e0d4fa"] },
+            autumn: { shell: "img/imgautumn_shell.png", word: "img/season/imgseasonautumn-english.png", word_alt: "Autumn", colors: ["#f0e2c8","#f6e8c4","#efd8c6","#f7f5ef","#e8d6c2"], ink: ["#e8b451","#f6d97a","#cf8f2e","#f8e8b0"] },
+            winter: { shell: "img/imgwinter_shell.png", word: "img/season/imgseasonwinter-english.png", word_alt: "Winter", colors: ["#dfe9f5","#eef3fa","#f7f5ef","#e6e6f2","#d5e2ef"], ink: ["#7fb0e4","#c3ddf7","#4d7fc0","#dcebfb"] }
+        };
+
+        /* 提前把四张花体字图预热，切到哪季都不用等 */
+        Object.keys(SEASON_TRANSITION).forEach((k) => {
+            const im = new Image();
+            im.src = SEASON_TRANSITION[k].word;
+        });
+
+        const transEl = document.getElementById("seasonTransition");
+        const shellGray = document.getElementById("shellGray");
+        const shellWrap = document.getElementById("shellWrap");
+        const shellColor = document.getElementById("shellColor");
+        const pixelBox = document.getElementById("pixelContainer");
+        const seasonText = document.getElementById("seasonText");
+        const stWord = document.getElementById("stWordCanvas");
+        const wordCtx = stWord.getContext("2d");
+        let wordImg = null;
+        let wordInk = ["#8ecf95", "#c2e8b0", "#4f9a5f", "#a9dfae"];
+        let wordRAF = null;
+        let wordT0 = 0;
+        const PIXEL_COLS = 56;
+        const PIXEL_ROWS = 32;
+        let transTimers = [];
+        let spiralRAF = null;
+
+        /* 花体字：文字图当遮罩，里面灌一条不停流动的季节色渐变 */
+        function paintWord(cfg) {
+            wordInk = cfg.ink || ["#8ecf95", "#c2e8b0", "#4f9a5f", "#a9dfae"];
+            if (wordRAF) { cancelAnimationFrame(wordRAF); wordRAF = null; }
+            wordImg = null;
+            wordCtx.clearRect(0, 0, stWord.width, stWord.height);
+            const im = new Image();
+            im.onload = () => {
+                wordImg = im;
+                layoutWord(im);
+                wordT0 = performance.now();
+                tickWord();
+            };
+            im.src = cfg.word;
+        }
+
+        function layoutWord(im) {
+            const dpr = Math.min(2, window.devicePixelRatio || 1);
+            let hCss = Math.min(Math.max(window.innerHeight * 0.27, 150), 320);
+            let wCss = hCss * im.width / im.height;
+            const maxW = window.innerWidth * 0.88;
+            if (wCss > maxW) { wCss = maxW; hCss = wCss * im.height / im.width; }
+            stWord.style.width = wCss + "px";
+            stWord.style.height = hCss + "px";
+            stWord.width = Math.round(wCss * dpr);
+            stWord.height = Math.round(hCss * dpr);
+        }
+
+        function tickWord() {
+            if (!wordImg) return;
+            const W = stWord.width, H = stWord.height;
+            const t = (performance.now() - wordT0) / 1000;
+            const shift = (t * 0.32) % 1;
+            const g = wordCtx.createLinearGradient(-W * shift, 0, W * (2 - shift), 0);
+            const n = wordInk.length;
+            for (let i = 0; i <= n; i++) {
+                g.addColorStop(i / n, wordInk[i % n]);
+            }
+            wordCtx.globalCompositeOperation = "source-over";
+            wordCtx.clearRect(0, 0, W, H);
+            wordCtx.fillStyle = g;
+            wordCtx.fillRect(0, 0, W, H);
+            wordCtx.globalCompositeOperation = "destination-in";
+            wordCtx.drawImage(wordImg, 0, 0, W, H);
+            wordCtx.globalCompositeOperation = "source-over";
+            wordRAF = requestAnimationFrame(tickWord);
+        }
+
+        /* 沿蜗牛壳的螺旋纹理一点点上色：半径扩到满之后，彩色层继续绕着壳旋转，一直到转场结束才停 */
+        function startSpiral(duration) {
+            if (spiralRAF) cancelAnimationFrame(spiralRAF);
+            shellColor.style.setProperty("--spiral-r", "0%");
+            shellColor.style.setProperty("--spiral-a", "-96deg");
+            const t0 = performance.now();
+            const step = (now) => {
+                const raw = (now - t0) / duration;
+                const p = Math.min(1, raw);
+                const e = 1 - Math.pow(1 - p, 2.6);
+                shellColor.style.setProperty("--spiral-r", (Math.pow(e, 1.65) * 118).toFixed(2) + "%");
+                // 上色一路推到像素铺满，中途不停
+                shellColor.style.setProperty("--spiral-a", (-96 + p * 1150).toFixed(1) + "deg");
+                if (transEl.classList.contains("active")) {
+                    spiralRAF = requestAnimationFrame(step);
+                }
+            };
+            spiralRAF = requestAnimationFrame(step);
+        }
+
+        function goToDetail(name) {
+            playSeasonTransition(name);
+        }
+
+        function playSeasonTransition(name) {
+            const cfg = SEASON_TRANSITION[name];
+            if (!cfg) { showDetail(name); return; }
+
+            /* 转场一开始就把上一季的音乐收掉，这五秒里只留转场自己的掉落声 */
+            if (window.__seasonBgm) window.__seasonBgm.stop(360);
+
+            clearTransTimers();
+            transEl.classList.add("active");
+            seasonText.classList.remove("pop", "slide");
+            pixelBox.innerHTML = "";
+            pixelBox.style.backgroundColor = "transparent";
+            shellGray.src = cfg.shell;
+            shellWrap.style.opacity = "0";
+            void shellWrap.offsetWidth;
+            shellWrap.style.opacity = "1";
+            shellColor.src = cfg.shell;
+            paintWord(cfg);
+
+            transTimers.push(setTimeout(() => {
+                startSpiral(3300);
+                if (window.__seasonSfx) window.__seasonSfx.magic(1.95);
+            }, 120));
+
+            // 1) 螺旋上色到一半时，先掉一小撮像素块，落到底再弹一下
+            transTimers.push(setTimeout(() => {
+                buildPixelGrid(cfg.colors, 0.12, true);
+                if (window.__seasonSfx) window.__seasonSfx.rumble(1.05, 16);
+            }, 1500));
+            // 2) 螺旋上色快结束时，大批像素块铺满整屏
+            transTimers.push(setTimeout(() => {
+                buildPixelGrid(cfg.colors, 1, false);
+                if (window.__seasonSfx) window.__seasonSfx.rumble(1.65, 42);
+            }, 2600));
+            // 2.2) 铺得差不多了，底色由深转浅，整体变通透
+            transTimers.push(setTimeout(() => {
+                pixelBox.style.backgroundColor = cfg.paper || "#f6f4ee";
+            }, 3400));
+            // 2.5) 兜底：确保所有格子最终停在落定位置
+            transTimers.push(setTimeout(settlePixels, 4180));
+            // 3) 铺满后文字弹出
+            transTimers.push(setTimeout(() => seasonText.classList.add("pop"), 3800));
+            // 4) 文字停留后左滑飞出
+            transTimers.push(setTimeout(() => {
+                seasonText.classList.remove("pop");
+                seasonText.classList.add("slide");
+            }, 4500));
+            // 5) 滑出后进入作品页
+            transTimers.push(setTimeout(() => finishTransition(name), 5000));
+        }
+
+        function buildPixelGrid(colors, ratio, bounce) {
+            const total = PIXEL_COLS * PIXEL_ROWS;
+            const cw = 100 / PIXEL_COLS;
+            const ch = 100 / PIXEL_ROWS;
+
+            for (let i = 0; i < total; i++) {
+                // 第二批只补第一轮没生成的格子
+                if (ratio < 1 && Math.random() > ratio) continue;
+
+                const col = i % PIXEL_COLS;
+                const row = Math.floor(i / PIXEL_COLS);
+                const key = col + "-" + row;
+                if (pixelBox.querySelector('[data-k="' + key + '"]')) continue;
+
+                const cell = document.createElement("div");
+                cell.className = "pixel-cell" + (bounce ? " bounce" : "");
+                cell.dataset.k = key;
+
+                // 每块往四周撑一点并带轻微模糊，相邻块会融在一起，不出硬边
+                const pad = 0.03;
+                cell.style.left = (col * cw - cw * pad) + "%";
+                cell.style.top = (row * ch - ch * pad) + "%";
+                cell.style.width = (cw * (1 + pad * 2)) + "%";
+                cell.style.height = (ch * (1 + pad * 2)) + "%";
+                cell.style.background = colors[Math.floor(Math.random() * colors.length)];
+                cell.style.filter = "blur(" + (1.6 + Math.random() * 1.6).toFixed(1) + "px) saturate(.72) brightness(" + (1.02 + Math.random() * 0.08).toFixed(2) + ")";
+
+                if (bounce) {
+                    cell.style.animationDelay = (Math.random() * 0.35).toFixed(2) + "s";
+                    cell.style.animationDuration = (0.62 + Math.random() * 0.2).toFixed(2) + "s";
+                } else {
+                    cell.style.animationDelay = (Math.random() * 0.75).toFixed(2) + "s";
+                    cell.style.animationDuration = (0.45 + Math.random() * 0.35).toFixed(2) + "s";
+                }
+
+                pixelBox.appendChild(cell);
+            }
+        }
+
+        function finishTransition(name) {
+            clearTransTimers();
+            if (wordRAF) { cancelAnimationFrame(wordRAF); wordRAF = null; }
+            if (spiralRAF) { cancelAnimationFrame(spiralRAF); spiralRAF = null; }
+            transEl.classList.remove("active");
+            pixelBox.innerHTML = "";
+            pixelBox.style.backgroundColor = "transparent";
+            seasonText.classList.remove("pop", "slide");
+            showDetail(name);
+        }
+
+        /* 兜底：把还没落定的像素格直接放到最终位置，避免个别格子停在屏外 */
+        function settlePixels() {
+            const cells = pixelBox.querySelectorAll(".pixel-cell");
+            for (let i = 0; i < cells.length; i++) {
+                cells[i].style.animation = "none";
+                cells[i].style.transform = "translateY(0)";
+            }
+        }
+
+        function clearTransTimers() {
+            transTimers.forEach(t => clearTimeout(t));
+            transTimers = [];
+        }
+
+        function showDetail(name) {
+            hideAll();
+            pages[name].style.display = "flex";
+            renderBoard(name);
+
+            /* 页面由隐藏切成可见后，再量一次尺寸、把连线重画一遍，避免尺寸为 0 时画不出线 */
+            const fits = { spring: fitSpringPile, summer: fitSummerPile, autumn: fitAutumnPile, winter: fitWinterPile };
+            const draws = { spring: drawSpringLine, summer: drawSummerLine, autumn: drawAutumnLine, winter: drawWinterLine };
+            if (fits[name]) setTimeout(fits[name], 60);
+            if (draws[name]) {
+                setTimeout(draws[name], 320);
+                setTimeout(draws[name], 1100);
+            }
+
+            const v = pages[name].querySelector("video");
+            if (v) {
+                try { v.currentTime = 0; } catch (e) {}
+                const p = v.play();
+                if (p && p.catch) p.catch(() => {});
+            }
+
+            /* 作品页自己的那一季音乐，转场结束后淡进来 */
+            if (window.__seasonBgm) {
+                setTimeout(function () { window.__seasonBgm.play(name); }, 200);
+            }
+        }
+
+        /* ===== 把作品贴到板上 ===== */
+        function renderBoard(name) {
+            const cfg = SEASONS[name];
+            const board = document.getElementById(cfg.board);
+            if (!board) return;
+            board.innerHTML = "";
+            cfg.items.forEach(it => {
+                const el = document.createElement("div");
+                el.className = "sticker";
+                el.style.width = it.w + "px";
+                el.style.left = it.x;
+                el.style.top = it.y;
+                el.style.transform = `rotate(${it.r}deg)`;
+                el.innerHTML = `<img src="${it.src}" alt="作品">`;
+                board.appendChild(el);
+                makeDraggable(el, board, it.r);
+                el.addEventListener("click", () => {
+                    if (el.dataset.dragged) return;
+                    openLightbox(it.src);
+                });
+            });
+        }
+
+        /* ===== 拖动 ===== */
+        function makeDraggable(el, board, baseRot) {
+            let startX, startY, origX, origY, dragging = false, moved = false;
+
+            el.addEventListener("pointerdown", e => {
+                dragging = true;
+                moved = false;
+                el.dataset.dragged = "";
+                el.setPointerCapture(e.pointerId);
+                const rect = el.getBoundingClientRect();
+                const bRect = board.getBoundingClientRect();
+                startX = e.clientX;
+                startY = e.clientY;
+                origX = rect.left - bRect.left;
+                origY = rect.top - bRect.top;
+                el.style.zIndex = 10;
+            });
+
+            el.addEventListener("pointermove", e => {
+                if (!dragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+                el.style.left = (origX + dx) + "px";
+                el.style.top = (origY + dy) + "px";
+                el.style.transform = `rotate(${baseRot}deg) scale(1.03)`;
+                if (moved) el.dataset.dragged = "1";
+            });
+
+            el.addEventListener("pointerup", () => {
+                dragging = false;
+                el.style.zIndex = 1;
+                el.style.transform = `rotate(${baseRot}deg)`;
+                setTimeout(() => { el.dataset.dragged = ""; }, 150);
+            });
+        }
+
+        /* ===== 点击放大 ===== */
+        function openLightbox(src) {
+            document.getElementById("lightbox-img").src = src;
+            document.getElementById("lightbox").classList.add("open");
+        }
+        function closeLightbox() {
+            document.getElementById("lightbox").classList.remove("open");
+        }
+
+        /* ===== 冬天：拼贴作品墙 ===== */
+/* ===== 冬天：一捆纸片 + 环绕的双线丝带 ===== */
+        function fitWinterPile() {
+            const pile = document.getElementById('winterPile');
+            if (!pile) return;
+            const s = Math.min(window.innerWidth / 1908, window.innerHeight / 1030);
+            pile.style.setProperty('--s', s);
+        }
+
+        /* 四周的同款物件：位置 / 尺寸 / 与中间对应物品的连接点 */
+        const WINTER_SATS = [
+            { k: 'poster', src: 'img/Winter1.jpg', anim: 'img/winter/winter-snow.webp', x: 240,  y: 340, w: 226, h: 319, ax: 726,  ay: 216 },
+            { k: 'head',   src: 'img/winter/cardHead_t.png',     x: 1395, y: 31,  w: 178, h: 377, ax: 1184, ay: 420 },
+            { k: 'round',  src: 'img/winter/round_t.png',        x: 1690, y: 392, w: 178, h: 184, ax: 1284, ay: 570 },
+            { k: 'oval',   src: 'img/winter/ovalTag_t.png',      x: 1460, y: 582, w: 190, h: 92,  ax: 1300, ay: 754 },
+            { k: 'cal',    src: 'img/winter/stampCal_t.png',     x: 1330, y: 762, w: 140, h: 184, ax: 1186, ay: 820 }
+        ];
+        const winterLines = {};
+
+        /* 用 canvas 重绘所有连线，坐标就是设计画布坐标 */
+        function drawWinterLine() {
+            const cv = document.getElementById('winterLinks');
+            if (!cv) return;
+            const g = cv.getContext('2d');
+            g.clearRect(0, 0, 1908, 1030);
+            g.strokeStyle = 'rgba(56, 66, 78, .5)';
+            g.lineWidth = 1.5;
+            g.lineCap = 'round';
+            Object.keys(winterLines).forEach(function (k) {
+                const rec = winterLines[k];
+                if (!rec.el) return;
+                const ex = (parseFloat(rec.el.style.left) || 0) + (parseFloat(rec.el.style.width) || 0) / 2;
+                const ey = (parseFloat(rec.el.style.top) || 0) + (parseFloat(rec.el.style.height) || 0) / 2;
+                g.beginPath();
+                g.moveTo(rec.ax, rec.ay);
+                g.lineTo(ex, ey);
+                g.stroke();
+            });
+        }
+        /* 卫星可自由拖动，中间的堆完全不动 */
+        function makeSatDraggable(el, k) {
+            let drag = false, sx = 0, sy = 0, ox = 0, oy = 0;
+
+            el.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                drag = true;
+                sx = e.clientX;
+                sy = e.clientY;
+                ox = parseFloat(el.style.left) || 0;
+                oy = parseFloat(el.style.top) || 0;
+                el.classList.add('dragging');
+                el.setPointerCapture(e.pointerId);
+            });
+
+            el.addEventListener('pointermove', function (e) {
+                if (!drag) return;
+                const pile = document.getElementById('winterPile');
+                const s = parseFloat(pile.style.getPropertyValue('--s')) || 1;
+                el.style.left = (ox + (e.clientX - sx) / s) + 'px';
+                el.style.top = (oy + (e.clientY - sy) / s) + 'px';
+                if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 4) {
+                    el.dataset.wasDragged = '1';
+                }
+                drawWinterLine(k);
+            });
+
+            el.addEventListener('pointerup', function (e) {
+                if (!drag) return;
+                drag = false;
+                el.classList.remove('dragging');
+                try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+                setTimeout(function () { el.dataset.wasDragged = ''; }, 160);
+            });
+        }
+
+        function buildWinterSats(pile) {
+            const svg = document.getElementById('winterLinks');
+            if (!svg) return;
+
+            WINTER_SATS.forEach(function (d) {
+                const el = document.createElement('div');
+                el.className = 'w-sat';
+                el.style.left = d.x + 'px';
+                el.style.top = d.y + 'px';
+                el.style.width = d.w + 'px';
+                el.style.height = d.h + 'px';
+                el.innerHTML = '<img src="' + d.src + '" alt="">';
+                pile.appendChild(el);
+
+                winterLines[d.k] = { el: el, ax: d.ax, ay: d.ay };
+
+                makeSatDraggable(el, d.k);
+
+                el.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    if (el.dataset.wasDragged === '1') return;
+                    var __lbSrc = (d.k === 'poster' && d.anim) ? d.anim : d.src;
+                    openLightbox(__lbSrc);
+                });
+            });
+        }
+
+        function buildWinterStage() {
+            const pile = document.getElementById('winterPile');
+            if (!pile) return;
+
+            fitWinterPile();
+            window.addEventListener('resize', fitWinterPile);
+
+            pile.querySelectorAll('.pile-item[data-src]').forEach(function (node) {
+                node.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    openLightbox(node.getAttribute('data-src'));
+                });
+            });
+
+            buildWinterSats(pile);
+
+            /* 详情页从隐藏切到显示后重绘一次，确保线落在正确位置 */
+            const stage = document.getElementById('winterStage');
+            if (stage && window.MutationObserver) {
+                new MutationObserver(function () { drawWinterLine(); })
+                    .observe(stage.closest('.detail-page') || stage, { attributes: true, attributeFilter: ['class'] });
+            }
+            window.addEventListener('load', function () { setTimeout(drawWinterLine, 300); });
+        }
+
+        buildWinterStage();
+        /* ================= 秋天页 ================= */
+        function fitAutumnPile() {
+            const pile = document.getElementById('autumnPile');
+            if (!pile) return;
+            const s = Math.min(window.innerWidth / 1908, window.innerHeight / 1030);
+            pile.style.setProperty('--s', s);
+        }
+
+        /* 秋天的同款副本：海报在右上，其余在左侧，形成与冬天相反的放射 */
+        const AUTUMN_SATS = [
+            { k: 'head',   src: 'img/autumn/cardHead_t.png',  x: 310,  y: 85,  w: 178, h: 384, ax: 772,  ay: 430 },
+            { k: 'round',  src: 'img/autumn/round_t.png',     x: 100,  y: 415, w: 178, h: 185, ax: 670,  ay: 620 },
+            { k: 'oval',   src: 'img/autumn/ovalTag_t.png',   x: 275,  y: 615, w: 190, h: 92,  ax: 658,  ay: 760 },
+            { k: 'cal',    src: 'img/autumn/stampCal_t.png',  x: 400,  y: 780, w: 145, h: 191, ax: 755,  ay: 860 },
+            { k: 'poster', src: 'img/Autumn1.jpg', anim: 'img/autumn/autumn-fall.webp', x: 1450, y: 255, w: 226, h: 319, ax: 1264, ay: 240 }
+        ];
+        const autumnLines = {};
+
+        function drawAutumnLine() {
+            const cv = document.getElementById('autumnLinks');
+            if (!cv) return;
+            const g = cv.getContext('2d');
+            g.clearRect(0, 0, 1908, 1030);
+            g.strokeStyle = 'rgba(56, 66, 78, .5)';
+            g.lineWidth = 1.5;
+            g.lineCap = 'round';
+            Object.keys(autumnLines).forEach(function (k) {
+                const rec = autumnLines[k];
+                if (!rec.el) return;
+                const ex = (parseFloat(rec.el.style.left) || 0) + (parseFloat(rec.el.style.width) || 0) / 2;
+                const ey = (parseFloat(rec.el.style.top) || 0) + (parseFloat(rec.el.style.height) || 0) / 2;
+                g.beginPath();
+                g.moveTo(rec.ax, rec.ay);
+                g.lineTo(ex, ey);
+                g.stroke();
+            });
+        }
+
+        function makeAutumnSatDraggable(el, k) {
+            let drag = false, sx = 0, sy = 0, ox = 0, oy = 0;
+
+            el.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                drag = true;
+                sx = e.clientX;
+                sy = e.clientY;
+                ox = parseFloat(el.style.left) || 0;
+                oy = parseFloat(el.style.top) || 0;
+                el.classList.add('dragging');
+                el.setPointerCapture(e.pointerId);
+            });
+
+            el.addEventListener('pointermove', function (e) {
+                if (!drag) return;
+                const pile = document.getElementById('autumnPile');
+                const s = parseFloat(pile.style.getPropertyValue('--s')) || 1;
+                el.style.left = (ox + (e.clientX - sx) / s) + 'px';
+                el.style.top = (oy + (e.clientY - sy) / s) + 'px';
+                if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 4) {
+                    el.dataset.wasDragged = '1';
+                }
+                drawAutumnLine();
+            });
+
+            el.addEventListener('pointerup', function (e) {
+                if (!drag) return;
+                drag = false;
+                el.classList.remove('dragging');
+                try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+                setTimeout(function () { el.dataset.wasDragged = ''; }, 160);
+            });
+        }
+
+        function buildAutumnSats(pile) {
+            if (!document.getElementById('autumnLinks')) return;
+
+            AUTUMN_SATS.forEach(function (d) {
+                const el = document.createElement('div');
+                el.className = 'w-sat';
+                el.style.left = d.x + 'px';
+                el.style.top = d.y + 'px';
+                el.style.width = d.w + 'px';
+                el.style.height = d.h + 'px';
+                el.innerHTML = '<img src="' + d.src + '" alt="">';
+                pile.appendChild(el);
+
+                autumnLines[d.k] = { el: el, ax: d.ax, ay: d.ay };
+                makeAutumnSatDraggable(el, d.k);
+
+                el.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    if (el.dataset.wasDragged === '1') return;
+                    var __lbSrc = (d.k === 'poster' && d.anim) ? d.anim : d.src;
+                    openLightbox(__lbSrc);
+                });
+            });
+        }
+
+        function buildAutumnStage() {
+            const pile = document.getElementById('autumnPile');
+            if (!pile) return;
+
+            fitAutumnPile();
+            window.addEventListener('resize', fitAutumnPile);
+
+            pile.querySelectorAll('.pile-item[data-src]').forEach(function (node) {
+                node.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    openLightbox(node.getAttribute('data-src'));
+                });
+            });
+
+            buildAutumnSats(pile);
+
+            const stage = document.getElementById('autumnStage');
+            if (stage && window.MutationObserver) {
+                new MutationObserver(function () { drawAutumnLine(); })
+                    .observe(stage.closest('.detail-page') || stage, { attributes: true, attributeFilter: ['class'] });
+            }
+            window.addEventListener('load', function () { setTimeout(drawAutumnLine, 300); });
+        }
+
+        buildAutumnStage();
+        /* ================= 夏天页 ================= */
+        function fitSummerPile() {
+            const pile = document.getElementById('summerPile');
+            if (!pile) return;
+            const s = Math.min(window.innerWidth / 1908, window.innerHeight / 1030);
+            pile.style.setProperty('--s', s);
+        }
+
+        /* 夏天的同款副本：海报单独在左，其余四件在素材堆右侧一列（冬天的镜像） */
+        const SUMMER_SATS = [
+            { k: 'head',   src: 'img/summer/cardHead_t.png',  x: 1395, y: 88,  w: 178, h: 384, ax: 1253, ay: 420 },
+            { k: 'round',  src: 'img/summer/round_t.png',     x: 1457, y: 429, w: 178, h: 185, ax: 1311, ay: 596 },
+            { k: 'oval',   src: 'img/summer/ovalTag_t.png',   x: 1478, y: 620, w: 190, h: 92,  ax: 1310, ay: 731 },
+            { k: 'cal',    src: 'img/summer/stampCal_t.png',  x: 1462, y: 762, w: 145, h: 191, ax: 1224, ay: 770 },
+            { k: 'poster', src: 'img/Summer1.png', anim: 'img/summer/summer-video.webp', x: 145,  y: 320, w: 226, h: 319, ax: 700,  ay: 400 }
+        ];
+        const summerLines = {};
+
+        function drawSummerLine() {
+            const cv = document.getElementById('summerLinks');
+            if (!cv) return;
+            const g = cv.getContext('2d');
+            g.clearRect(0, 0, 1908, 1030);
+            g.strokeStyle = 'rgba(56, 66, 78, .5)';
+            g.lineWidth = 1.5;
+            g.lineCap = 'round';
+            Object.keys(summerLines).forEach(function (k) {
+                const rec = summerLines[k];
+                if (!rec.el) return;
+                const ex = (parseFloat(rec.el.style.left) || 0) + (parseFloat(rec.el.style.width) || 0) / 2;
+                const ey = (parseFloat(rec.el.style.top) || 0) + (parseFloat(rec.el.style.height) || 0) / 2;
+                g.beginPath();
+                g.moveTo(rec.ax, rec.ay);
+                g.lineTo(ex, ey);
+                g.stroke();
+            });
+        }
+
+        function makeSummerSatDraggable(el) {
+            let drag = false, sx = 0, sy = 0, ox = 0, oy = 0;
+
+            el.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                drag = true;
+                sx = e.clientX;
+                sy = e.clientY;
+                ox = parseFloat(el.style.left) || 0;
+                oy = parseFloat(el.style.top) || 0;
+                el.classList.add('dragging');
+                el.setPointerCapture(e.pointerId);
+            });
+
+            el.addEventListener('pointermove', function (e) {
+                if (!drag) return;
+                const pile = document.getElementById('summerPile');
+                const s = parseFloat(pile.style.getPropertyValue('--s')) || 1;
+                el.style.left = (ox + (e.clientX - sx) / s) + 'px';
+                el.style.top = (oy + (e.clientY - sy) / s) + 'px';
+                if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 4) {
+                    el.dataset.wasDragged = '1';
+                }
+                drawSummerLine();
+            });
+
+            el.addEventListener('pointerup', function (e) {
+                if (!drag) return;
+                drag = false;
+                el.classList.remove('dragging');
+                try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+                setTimeout(function () { el.dataset.wasDragged = ''; }, 160);
+            });
+        }
+
+        function buildSummerSats(pile) {
+            if (!document.getElementById('summerLinks')) return;
+
+            SUMMER_SATS.forEach(function (d) {
+                const el = document.createElement('div');
+                el.className = 'w-sat';
+                el.style.left = d.x + 'px';
+                el.style.top = d.y + 'px';
+                el.style.width = d.w + 'px';
+                el.style.height = d.h + 'px';
+                el.innerHTML = '<img src="' + d.src + '" alt="">';
+                pile.appendChild(el);
+
+                summerLines[d.k] = { el: el, ax: d.ax, ay: d.ay };
+                makeSummerSatDraggable(el);
+
+                el.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    if (el.dataset.wasDragged === '1') return;
+                    var __lbSrc = (d.k === 'poster' && d.anim) ? d.anim : d.src;
+                    openLightbox(__lbSrc);
+                });
+            });
+        }
+
+        function buildSummerStage() {
+            const pile = document.getElementById('summerPile');
+            if (!pile) return;
+
+            fitSummerPile();
+            window.addEventListener('resize', fitSummerPile);
+
+            pile.querySelectorAll('.pile-item[data-src]').forEach(function (node) {
+                node.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    openLightbox(node.getAttribute('data-src'));
+                });
+            });
+
+            buildSummerSats(pile);
+
+            const stage = document.getElementById('summerStage');
+            if (stage && window.MutationObserver) {
+                new MutationObserver(function () { drawSummerLine(); })
+                    .observe(stage.closest('.detail-page') || stage, { attributes: true, attributeFilter: ['class'] });
+            }
+            window.addEventListener('load', function () { setTimeout(drawSummerLine, 300); });
+        }
+
+        buildSummerStage();
+
+        /* ================= 春天页 ================= */
+        function fitSpringPile() {
+            const pile = document.getElementById('springPile');
+            if (!pile) return;
+            const s = Math.min(window.innerWidth / 1908, window.innerHeight / 1030);
+            pile.style.setProperty('--s', s);
+        }
+
+        /* 春天的同款副本：四件在左一列，海报单独在右（夏天的镜像） */
+        const SPRING_SATS = [
+            { k: 'head',   src: 'img/spring/cardHead_t.png',  x: 400,  y: 95,  w: 178, h: 375, ax: 720, ay: 470 },
+            { k: 'round',  src: 'img/spring/round_t.png',     x: 113,  y: 470, w: 178, h: 184, ax: 725, ay: 600 },
+            { k: 'oval',   src: 'img/spring/ovalTag_t.png',   x: 309,  y: 663, w: 190, h: 93,  ax: 711, ay: 700 },
+            { k: 'cal',    src: 'img/spring/stampCal_t.png',  x: 422,  y: 794, w: 145, h: 190, ax: 800, ay: 780 },
+            { k: 'poster', src: 'img/Spring1.png', anim: 'img/spring/spring-grow.webp', x: 1411, y: 104, w: 226, h: 320, ax: 940, ay: 490 }
+        ];
+        const springLines = {};
+
+        function drawSpringLine() {
+            const cv = document.getElementById('springLinks');
+            if (!cv) return;
+            const g = cv.getContext('2d');
+            g.clearRect(0, 0, 1908, 1030);
+            g.strokeStyle = 'rgba(56, 66, 78, .5)';
+            g.lineWidth = 1.5;
+            g.lineCap = 'round';
+            Object.keys(springLines).forEach(function (k) {
+                const rec = springLines[k];
+                if (!rec.el) return;
+                const ex = (parseFloat(rec.el.style.left) || 0) + (parseFloat(rec.el.style.width) || 0) / 2;
+                const ey = (parseFloat(rec.el.style.top) || 0) + (parseFloat(rec.el.style.height) || 0) / 2;
+                g.beginPath();
+                g.moveTo(rec.ax, rec.ay);
+                g.lineTo(ex, ey);
+                g.stroke();
+            });
+        }
+
+        function makeSpringSatDraggable(el) {
+            let drag = false, sx = 0, sy = 0, ox = 0, oy = 0;
+
+            el.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                drag = true;
+                sx = e.clientX;
+                sy = e.clientY;
+                ox = parseFloat(el.style.left) || 0;
+                oy = parseFloat(el.style.top) || 0;
+                el.classList.add('dragging');
+                el.setPointerCapture(e.pointerId);
+            });
+
+            el.addEventListener('pointermove', function (e) {
+                if (!drag) return;
+                const pile = document.getElementById('springPile');
+                const s = parseFloat(pile.style.getPropertyValue('--s')) || 1;
+                el.style.left = (ox + (e.clientX - sx) / s) + 'px';
+                el.style.top = (oy + (e.clientY - sy) / s) + 'px';
+                if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 4) {
+                    el.dataset.wasDragged = '1';
+                }
+                drawSpringLine();
+            });
+
+            el.addEventListener('pointerup', function (e) {
+                if (!drag) return;
+                drag = false;
+                el.classList.remove('dragging');
+                try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+                setTimeout(function () { el.dataset.wasDragged = ''; }, 160);
+            });
+        }
+
+        function buildSpringSats(pile) {
+            if (!document.getElementById('springLinks')) return;
+
+            SPRING_SATS.forEach(function (d) {
+                const el = document.createElement('div');
+                el.className = 'w-sat';
+                el.style.left = d.x + 'px';
+                el.style.top = d.y + 'px';
+                el.style.width = d.w + 'px';
+                el.style.height = d.h + 'px';
+                el.innerHTML = '<img src="' + d.src + '" alt="">';
+                pile.appendChild(el);
+
+                springLines[d.k] = { el: el, ax: d.ax, ay: d.ay };
+                makeSpringSatDraggable(el);
+
+                el.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    if (el.dataset.wasDragged === '1') return;
+                    var __lbSrc = (d.k === 'poster' && d.anim) ? d.anim : d.src;
+                    openLightbox(__lbSrc);
+                });
+            });
+        }
+
+        function buildSpringStage() {
+            const pile = document.getElementById('springPile');
+            if (!pile) return;
+
+            fitSpringPile();
+            window.addEventListener('resize', fitSpringPile);
+
+            pile.querySelectorAll('.pile-item[data-src]').forEach(function (node) {
+                node.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    openLightbox(node.getAttribute('data-src'));
+                });
+            });
+
+            buildSpringSats(pile);
+
+
+            const stage = document.getElementById('springStage');
+            if (stage && window.MutationObserver) {
+                new MutationObserver(function () { drawSpringLine(); })
+                    .observe(stage.closest('.detail-page') || stage, { attributes: true, attributeFilter: ['class'] });
+            }
+            window.addEventListener('load', function () { setTimeout(drawSpringLine, 300); });
+        }
+
+        buildSpringStage();
+
+        /* ===== 四季统一：鼠标进入中央素材区 → 整堆弹开；移开 → 回弹 ===== */
+        (function bindSeasonCoreHot() {
+            const PAIRS = [
+                ['springStage', 'springPile'],
+                ['summerStage', 'summerPile'],
+                ['autumnStage', 'autumnPile'],
+                ['winterStage', 'winterPile']
+            ];
+
+            PAIRS.forEach(function (pair) {
+                const stage = document.getElementById(pair[0]);
+                const pile = document.getElementById(pair[1]);
+                if (!stage || !pile) return;
+
+                let box = null;
+
+                function calcBox() {
+                    let l = 1e9, t = 1e9, r = -1e9, b = -1e9;
+                    let any = false;
+                    pile.querySelectorAll('.pile-item, .pile-bow').forEach(function (el) {
+                        const cs = window.getComputedStyle(el);
+                        const x = parseFloat(cs.left);
+                        const y = parseFloat(cs.top);
+                        const w = parseFloat(cs.width);
+                        const h = parseFloat(cs.height);
+                        if ([x, y, w, h].some(function (v) { return isNaN(v); })) return;
+                        any = true;
+                        l = Math.min(l, x); t = Math.min(t, y);
+                        r = Math.max(r, x + w); b = Math.max(b, y + h);
+                    });
+                    if (!any) return null;
+                    return { l: l - 50, t: t - 50, r: r + 50, b: b + 50 };
+                }
+
+                stage.addEventListener('pointermove', function (e) {
+                    if (!box) box = calcBox();
+                    if (!box) return;
+                    const rect = pile.getBoundingClientRect();
+                    const s = parseFloat(pile.style.getPropertyValue('--s')) || 1;
+                    const x = (e.clientX - rect.left) / s;
+                    const y = (e.clientY - rect.top) / s;
+                    pile.classList.toggle('core-hot', x > box.l && x < box.r && y > box.t && y < box.b);
+                });
+
+                stage.addEventListener('pointerleave', function () {
+                    pile.classList.remove('core-hot');
+                });
+
+                window.addEventListener('resize', function () { box = null; });
+            });
+        })();
+
+        /* ===== 四季选择页：水波动态背景 ===== */
+        (function bindSeasonWater() {
+            const sec = document.querySelector('.season-select');
+            const cv = document.getElementById('seasonWater');
+            if (!sec || !cv) return;
+            const ctx = cv.getContext('2d');
+
+            let W = 0, H = 0, dpr = 1;
+            let running = false, rafId = 0;
+
+            const BLOBS = [
+                { x: .20, y: .26, r: .46, c: '168,214,206', sx: .000070, sy: .000052, p: 0.0 },
+                { x: .78, y: .22, r: .42, c: '208,192,226', sx: .000061, sy: .000079, p: 1.7 },
+                { x: .64, y: .80, r: .50, c: '246,230,184', sx: .000052, sy: .000063, p: 3.1 },
+                { x: .12, y: .78, r: .40, c: '194,216,232', sx: .000082, sy: .000044, p: 4.4 },
+                { x: .50, y: .50, r: .56, c: '255,247,236', sx: .000041, sy: .000050, p: 2.2 }
+            ];
+
+            const ripples = [];
+            let px = -9999, py = -9999, pointerIn = false;
+            let lastSpawn = 0, lastRippleX = -9999, lastRippleY = -9999;
+
+            function resize() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = sec.clientWidth || window.innerWidth;
+                H = sec.clientHeight || window.innerHeight;
+                if (!W || !H) return;
+                cv.width = Math.round(W * dpr);
+                cv.height = Math.round(H * dpr);
+                cv.style.width = W + 'px';
+                cv.style.height = H + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function addRipple(x, y, power, max) {
+                if (ripples.length > 34) ripples.shift();
+                ripples.push({ x: x, y: y, max: max, t: 0, power: power });
+            }
+
+            function paint(now) {
+                if (!running) return;
+                if (!W || !H) resize();
+                ctx.clearRect(0, 0, W, H);
+
+                /* 1. 缓慢漂移的柔光团：让背景本身一直在动 */
+                BLOBS.forEach(function (b) {
+                    const cx = b.x * W + Math.sin(now * b.sx + b.p) * W * 0.055;
+                    const cy = b.y * H + Math.cos(now * b.sy + b.p * 1.3) * H * 0.05;
+                    const rr = b.r * Math.max(W, H) * 0.5;
+                    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr);
+                    g.addColorStop(0, 'rgba(' + b.c + ',0.20)');
+                    g.addColorStop(0.45, 'rgba(' + b.c + ',0.09)');
+                    g.addColorStop(1, 'rgba(' + b.c + ',0)');
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                /* 2. 自发的小涟漪：水面一直有轻微动静 */
+                if (now - lastSpawn > 2100) {
+                    lastSpawn = now;
+                    addRipple(Math.random() * W, Math.random() * H, 0.32, 260 + Math.random() * 240);
+                }
+
+                /* 3. 鼠标处：按压凹陷（中心微亮 + 外圈暗压 + 高光边） */
+                if (pointerIn) {
+                    const R = Math.max(150, Math.min(W, H) * 0.20);
+                    let g = ctx.createRadialGradient(px, py, 0, px, py, R);
+                    g.addColorStop(0, 'rgba(255,255,255,0.24)');
+                    g.addColorStop(0.24, 'rgba(255,255,255,0.14)');
+                    g.addColorStop(0.62, 'rgba(150,140,120,0.05)');
+                    g.addColorStop(0.85, 'rgba(110,100,86,0.10)');
+                    g.addColorStop(1, 'rgba(110,100,86,0)');
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(px, py, R, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    const g2 = ctx.createRadialGradient(px, py, R * 0.74, px, py, R * 1.16);
+                    g2.addColorStop(0, 'rgba(255,255,255,0)');
+                    g2.addColorStop(0.5, 'rgba(255,255,255,0.22)');
+                    g2.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.fillStyle = g2;
+                    ctx.beginPath();
+                    ctx.arc(px, py, R * 1.16, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                /* 4. 扩散的水波纹 */
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const rp = ripples[i];
+                    rp.t += 0.015;
+                    if (rp.t >= 1) { ripples.splice(i, 1); continue; }
+                    const rad = rp.max * (0.06 + rp.t * 0.94);
+                    const a = rp.power * Math.pow(1 - rp.t, 2);
+                    ctx.beginPath();
+                    ctx.arc(rp.x, rp.y, rad, 0, Math.PI * 2);
+                    ctx.strokeStyle = 'rgba(255,255,255,' + (a * 0.66).toFixed(3) + ')';
+                    ctx.lineWidth = 0.6 + (1 - rp.t) * 2.8;
+                    ctx.stroke();
+                    if (rad > 8) {
+                        ctx.beginPath();
+                        ctx.arc(rp.x, rp.y, rad * 0.85, 0, Math.PI * 2);
+                        ctx.strokeStyle = 'rgba(120,108,92,' + (a * 0.15).toFixed(3) + ')';
+                        ctx.lineWidth = 1 + (1 - rp.t) * 3;
+                        ctx.stroke();
+                    }
+                }
+
+                rafId = requestAnimationFrame(paint);
+            }
+
+            function start() {
+                if (running) return;
+                resize();
+                running = true;
+                rafId = requestAnimationFrame(paint);
+            }
+
+            function stop() {
+                running = false;
+                cancelAnimationFrame(rafId);
+                ctx.clearRect(0, 0, W, H);
+            }
+
+            sec.addEventListener('pointermove', function (e) {
+                const r = cv.getBoundingClientRect();
+                px = e.clientX - r.left;
+                py = e.clientY - r.top;
+                pointerIn = true;
+                const dist = Math.sqrt(Math.pow(px - lastRippleX, 2) + Math.pow(py - lastRippleY, 2));
+                if (dist > 56) {
+                    lastRippleX = px;
+                    lastRippleY = py;
+                    addRipple(px, py, 0.62, Math.max(190, Math.min(W, H) * 0.28));
+                }
+            });
+
+            sec.addEventListener('pointerleave', function () {
+                pointerIn = false;
+            });
+
+            window.addEventListener('resize', function () {
+                if (running) resize();
+            });
+
+            /* 只在四季选择页显示时才跑动画 */
+            if (window.MutationObserver) {
+                new MutationObserver(function () {
+                    if (getComputedStyle(sec).display === 'none') stop();
+                    else start();
+                }).observe(sec, { attributes: true, attributeFilter: ['style', 'class'] });
+            }
+            if (getComputedStyle(sec).display !== 'none') start();
+        })();
+
+        /* ===== 氛围垫音：开场与树洞共用，实时合成，不用音频文件 ===== */
+        window.__ambient = (function () {
+            let ac = null, master = null, timer = 0, running = false, mode = 'intro';
+            let chordIdx = 0;
+
+            /* C / Am / F / G，低音区铺底 */
+            const CHORDS = [
+                [130.81, 196.00, 261.63, 329.63],
+                [110.00, 164.81, 261.63, 329.63],
+                [87.31, 174.61, 220.00, 261.63],
+                [98.00, 196.00, 246.94, 293.66]
+            ];
+            const PENTA = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+
+            function ensure() {
+                const a = window.__audioCore;
+                if (!a || !a.ctx) return null;
+                if (!ac) {
+                    ac = a.ctx();
+                    if (!ac) return null;
+                    master = ac.createGain();
+                    master.gain.value = 0.0001;
+                    const out = a.out || ac.destination;
+
+                    /* 一点点空间感：短延迟 + 反馈，不用卷积混响 */
+                    const dl = ac.createDelay(0.6);
+                    dl.delayTime.value = 0.23;
+                    const fb = ac.createGain(); fb.gain.value = 0.26;
+                    const wet = ac.createGain(); wet.gain.value = 0.24;
+
+                    master.connect(out);
+                    master.connect(dl);
+                    dl.connect(fb); fb.connect(dl);
+                    dl.connect(wet); wet.connect(out);
+                }
+                return ac;
+            }
+
+            function padChord(freqs, when, dur, level) {
+                freqs.forEach(function (f) {
+                    for (let k = 0; k < 2; k++) {
+                        const o = ac.createOscillator();
+                        o.type = 'sine';
+                        o.frequency.value = f * (k ? 1.0009 : 1);
+                        const g = ac.createGain();
+                        g.gain.setValueAtTime(0.0001, when);
+                        g.gain.linearRampToValueAtTime(level, when + dur * 0.34);
+                        g.gain.setValueAtTime(level, when + dur * 0.6);
+                        g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+                        o.connect(g); g.connect(master);
+                        o.start(when); o.stop(when + dur + 0.15);
+                    }
+                });
+            }
+
+            function bellTone(freq, when) {
+                const o = ac.createOscillator();
+                o.type = 'sine';
+                o.frequency.value = freq;
+                const o2 = ac.createOscillator();
+                o2.type = 'sine';
+                o2.frequency.value = freq * 2.01;
+                const g2 = ac.createGain();
+                g2.gain.value = 0.2;
+                const g = ac.createGain();
+                g.gain.setValueAtTime(0.0001, when);
+                g.gain.exponentialRampToValueAtTime(0.055, when + 0.008);
+                g.gain.exponentialRampToValueAtTime(0.0001, when + 3.4);
+                o.connect(g);
+                o2.connect(g2); g2.connect(g);
+                g.connect(master);
+                o.start(when); o.stop(when + 3.6);
+                o2.start(when); o2.stop(when + 3.6);
+            }
+
+            function schedule() {
+                if (!running) return;
+                const t = ac.currentTime;
+                padChord(CHORDS[chordIdx % CHORDS.length], t + 0.05, 7.6, mode === 'treehole' ? 0.042 : 0.055);
+                chordIdx++;
+
+                const chance = mode === 'treehole' ? 0.4 : 0.78;
+                if (Math.random() < chance) {
+                    bellTone(PENTA[Math.floor(Math.random() * PENTA.length)], t + 0.25 + Math.random() * 2.6);
+                }
+                timer = setTimeout(schedule, 6200);
+            }
+
+            return {
+                start: function (m) {
+                    mode = m || 'intro';
+                    if (running) return;
+                    const c = ensure();
+                    if (!c) return;
+                    if (c.state === 'suspended') c.resume();
+                    running = true;
+                    chordIdx = 0;
+                    const now = c.currentTime;
+                    master.gain.cancelScheduledValues(now);
+                    master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+                    master.gain.linearRampToValueAtTime(mode === 'treehole' ? 0.36 : 0.58, now + 2.4);
+                    schedule();
+                },
+                stop: function () {
+                    if (!running) return;
+                    running = false;
+                    clearTimeout(timer);
+                    if (ac && master) {
+                        const now = ac.currentTime;
+                        master.gain.cancelScheduledValues(now);
+                        master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+                        master.gain.linearRampToValueAtTime(0.0001, now + 1.3);
+                    }
+                }
+            };
+        })();
+
+        /* ===== 开场页：和四季页同一套水波 ===== */
+        (function bindIntroWater() {
+            const sec = document.querySelector('.intro');
+            const cv = document.getElementById('introWater');
+            if (!sec || !cv) return;
+            const ctx = cv.getContext('2d');
+
+            let W = 0, H = 0, dpr = 1;
+            let running = false, rafId = 0;
+
+            const BLOBS = [
+                { x: .20, y: .26, r: .46, c: '168,214,206', sx: .000070, sy: .000052, p: 0.0 },
+                { x: .78, y: .22, r: .42, c: '208,192,226', sx: .000061, sy: .000079, p: 1.7 },
+                { x: .64, y: .80, r: .50, c: '246,230,184', sx: .000052, sy: .000063, p: 3.1 },
+                { x: .12, y: .78, r: .40, c: '194,216,232', sx: .000082, sy: .000044, p: 4.4 },
+                { x: .50, y: .50, r: .56, c: '255,247,236', sx: .000041, sy: .000050, p: 2.2 }
+            ];
+
+            const ripples = [];
+            let px = -9999, py = -9999, pointerIn = false;
+            let lastSpawn = 0, lastRippleX = -9999, lastRippleY = -9999;
+
+            function resize() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = sec.clientWidth || window.innerWidth;
+                H = sec.clientHeight || window.innerHeight;
+                if (!W || !H) return;
+                cv.width = Math.round(W * dpr);
+                cv.height = Math.round(H * dpr);
+                cv.style.width = W + 'px';
+                cv.style.height = H + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function addRipple(x, y, power, max) {
+                if (ripples.length > 34) ripples.shift();
+                ripples.push({ x: x, y: y, max: max, t: 0, power: power });
+            }
+
+            function paint(now) {
+                if (!running) return;
+                if (!W || !H) resize();
+                ctx.clearRect(0, 0, W, H);
+
+                BLOBS.forEach(function (b) {
+                    const cx = b.x * W + Math.sin(now * b.sx + b.p) * W * 0.055;
+                    const cy = b.y * H + Math.cos(now * b.sy + b.p * 1.3) * H * 0.05;
+                    const rr = b.r * Math.max(W, H) * 0.5;
+                    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr);
+                    g.addColorStop(0, 'rgba(' + b.c + ',0.20)');
+                    g.addColorStop(0.45, 'rgba(' + b.c + ',0.09)');
+                    g.addColorStop(1, 'rgba(' + b.c + ',0)');
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                if (now - lastSpawn > 2100) {
+                    lastSpawn = now;
+                    addRipple(Math.random() * W, Math.random() * H, 0.32, 260 + Math.random() * 240);
+                }
+
+                if (pointerIn) {
+                    const R = Math.max(150, Math.min(W, H) * 0.20);
+                    let g = ctx.createRadialGradient(px, py, 0, px, py, R);
+                    g.addColorStop(0, 'rgba(255,255,255,0.24)');
+                    g.addColorStop(0.24, 'rgba(255,255,255,0.14)');
+                    g.addColorStop(0.62, 'rgba(150,140,120,0.05)');
+                    g.addColorStop(0.85, 'rgba(110,100,86,0.10)');
+                    g.addColorStop(1, 'rgba(110,100,86,0)');
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(px, py, R, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    const g2 = ctx.createRadialGradient(px, py, R * 0.74, px, py, R * 1.16);
+                    g2.addColorStop(0, 'rgba(255,255,255,0)');
+                    g2.addColorStop(0.5, 'rgba(255,255,255,0.22)');
+                    g2.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.fillStyle = g2;
+                    ctx.beginPath();
+                    ctx.arc(px, py, R * 1.16, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const rp = ripples[i];
+                    rp.t += 0.015;
+                    if (rp.t >= 1) { ripples.splice(i, 1); continue; }
+                    const rad = rp.max * (0.06 + rp.t * 0.94);
+                    const a = rp.power * Math.pow(1 - rp.t, 2);
+                    ctx.beginPath();
+                    ctx.arc(rp.x, rp.y, rad, 0, Math.PI * 2);
+                    ctx.strokeStyle = 'rgba(255,255,255,' + (a * 0.66).toFixed(3) + ')';
+                    ctx.lineWidth = 0.6 + (1 - rp.t) * 2.8;
+                    ctx.stroke();
+                    if (rad > 8) {
+                        ctx.beginPath();
+                        ctx.arc(rp.x, rp.y, rad * 0.85, 0, Math.PI * 2);
+                        ctx.strokeStyle = 'rgba(120,108,92,' + (a * 0.15).toFixed(3) + ')';
+                        ctx.lineWidth = 1 + (1 - rp.t) * 3;
+                        ctx.stroke();
+                    }
+                }
+
+                rafId = requestAnimationFrame(paint);
+            }
+
+            function start() {
+                if (running) return;
+                resize();
+                running = true;
+                rafId = requestAnimationFrame(paint);
+            }
+
+            function stop() {
+                running = false;
+                cancelAnimationFrame(rafId);
+                ctx.clearRect(0, 0, W, H);
+            }
+
+            sec.addEventListener('pointermove', function (e) {
+                const r = cv.getBoundingClientRect();
+                px = e.clientX - r.left;
+                py = e.clientY - r.top;
+                pointerIn = true;
+                const dist = Math.sqrt(Math.pow(px - lastRippleX, 2) + Math.pow(py - lastRippleY, 2));
+                if (dist > 56) {
+                    lastRippleX = px;
+                    lastRippleY = py;
+                    addRipple(px, py, 0.62, Math.max(190, Math.min(W, H) * 0.28));
+                }
+            });
+
+            sec.addEventListener('pointerleave', function () {
+                pointerIn = false;
+            });
+
+            window.addEventListener('resize', function () {
+                if (running) resize();
+            });
+
+            if (window.MutationObserver) {
+                new MutationObserver(function () {
+                    if (getComputedStyle(sec).display === 'none') stop();
+                    else start();
+                }).observe(sec, { attributes: true, attributeFilter: ['style', 'class'] });
+            }
+            if (getComputedStyle(sec).display !== 'none') start();
+        })();
+
+        /* ===== 开场页：打字机逐字打出那段话 ===== */
+        (function bindIntroType() {
+            const sec = document.getElementById('intro');
+            const textEl = document.getElementById('introText');
+            const tipEl = document.getElementById('introTip');
+            const nextEl = document.getElementById('introNext');
+            if (!sec || !textEl) return;
+
+            const PAGES = [
+                [
+                    '快节奏的洪流里，我们总在追赶。',
+                    '可一旦停下，疲惫和焦虑便接踵而至。',
+                    '看着蜗牛，我会想：如果我也慢下来，会怎样？'
+                ],
+                [
+                    '于是有了这个作品：以蜗牛壳的螺旋纹理搭配四季风物，',
+                    '讲「慢生长」——成长允许停顿。',
+                    '蜗牛蛰伏、爬行，留下绵延的生长线，',
+                    '就像人的螺旋式成长：',
+                    '不必一直疾驰向前，每段经历都会沉淀成自己的印记。'
+                ]
+            ];
+            const NEXT_LABEL = ['下一页', '进入首页'];
+
+            let started = false, stopped = false, timer = 0;
+            let stage = 0, li = 0, ci = 0, curLine = null, caret = null;
+            let typing = false, lock = false;
+
+            function currentLines() {
+                return PAGES[Math.min(stage, PAGES.length - 1)];
+            }
+
+            function sfxType() {
+                const a = window.__audioCore;
+                if (!a || !a.ctx) return;
+                const c = a.ctx();
+                if (!c) return;
+                const out = a.out || c.destination;
+                const t = c.currentTime;
+
+                const len = 700;
+                const buf = c.createBuffer(1, len, c.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.4);
+                const src = c.createBufferSource();
+                src.buffer = buf;
+                const bp = c.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.Q.value = 0.9;
+                bp.frequency.value = 1700 + Math.random() * 900;
+                const g = c.createGain();
+                g.gain.setValueAtTime(0.34, t);
+                g.gain.exponentialRampToValueAtTime(0.0008, t + 0.062);
+                src.connect(bp); bp.connect(g); g.connect(out);
+                src.start(t); src.stop(t + 0.08);
+
+                const osc = c.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(168, t);
+                osc.frequency.exponentialRampToValueAtTime(62, t + 0.05);
+                const g2 = c.createGain();
+                g2.gain.setValueAtTime(0.075, t);
+                g2.gain.exponentialRampToValueAtTime(0.0006, t + 0.078);
+                osc.connect(g2); g2.connect(out);
+                osc.start(t); osc.stop(t + 0.09);
+            }
+
+            function makeLine() {
+                curLine = document.createElement('p');
+                curLine.className = 'intro-line';
+                textEl.appendChild(curLine);
+                caret = document.createElement('i');
+                caret.className = 'intro-caret';
+                curLine.appendChild(caret);
+            }
+
+            function setTip(text, show) {
+                if (!tipEl) return;
+                if (text) tipEl.textContent = text;
+                tipEl.classList.toggle('is-gone', !show);
+            }
+
+            function finish(fast) {
+                typing = false;
+                setTip('', false);
+                if (caret && caret.parentNode) {
+                    const c = caret;
+                    c.style.animation = 'none';
+                    c.style.transition = 'opacity .7s ease';
+                    c.style.opacity = '0';
+                    setTimeout(function () {
+                        if (c.parentNode) c.parentNode.removeChild(c);
+                    }, 800);
+                }
+                setTimeout(function () {
+                    if (!nextEl) return;
+                    nextEl.textContent = NEXT_LABEL[Math.min(stage, NEXT_LABEL.length - 1)];
+                    nextEl.classList.add('is-show');
+                }, fast ? 260 : 720);
+            }
+
+            /* 快进：把当前页一次性完整铺出来，跳过逐字动画 */
+            function renderFullPage() {
+                const LINES = currentLines();
+                textEl.innerHTML = '';
+                LINES.forEach(function (s) {
+                    const p = document.createElement('p');
+                    p.className = 'intro-line';
+                    p.textContent = s;
+                    textEl.appendChild(p);
+                });
+                li = LINES.length; ci = 0; curLine = null; caret = null;
+            }
+
+            function skipTyping() {
+                if (stopped || !typing) return;
+                clearTimeout(timer);
+                renderFullPage();
+                finish(true);
+            }
+
+            function step() {
+                if (stopped) return;
+                const LINES = currentLines();
+                if (li >= LINES.length) { finish(); return; }
+                if (!curLine) makeLine();
+
+                const s = LINES[li];
+                if (ci < s.length) {
+                    curLine.insertBefore(document.createTextNode(s.charAt(ci)), caret);
+                    ci++;
+                    sfxType();
+                    timer = setTimeout(step, 92 + Math.random() * 46);
+                } else {
+                    li++; ci = 0; curLine = null;
+                    if (li < LINES.length) {
+                        caret = null;
+                        timer = setTimeout(function () { makeLine(); step(); }, 430);
+                    } else {
+                        finish();
+                    }
+                }
+            }
+
+            function typePage() {
+                textEl.innerHTML = '';
+                li = 0; ci = 0; curLine = null; caret = null;
+                typing = true;
+                lock = false;
+                if (nextEl) nextEl.classList.remove('is-show');
+                textEl.style.opacity = '1';
+                setTip('轻点跳过', true);
+                timer = setTimeout(function () { makeLine(); step(); }, 380);
+            }
+
+            function start() {
+                if (started) return;
+                started = true;
+                typing = true;
+                setTip('轻点跳过', true);
+                if (window.__audioCore && window.__audioCore.ctx) window.__audioCore.ctx();
+                if (window.__ambient) window.__ambient.start('intro');
+                timer = setTimeout(typePage, 520);
+            }
+
+            /* 第一页的按钮是「下一页」，第二页才是「进入首页」 */
+            window.introNextStep = function () {
+                if (stopped || lock) return;
+                clearTimeout(timer);
+                typing = false;
+                if (nextEl) nextEl.classList.remove('is-show');
+                if (stage < PAGES.length - 1) {
+                    lock = true;
+                    stage++;
+                    textEl.style.opacity = '0';
+                    setTip('', false);
+                    setTimeout(function () {
+                        lock = false;
+                        typePage();
+                    }, 420);
+                } else {
+                    goHome();
+                }
+            };
+
+            /* 轻点页面空白处：打字中＝跳过动画直接看全文；打完＝翻到下一页 */
+            function onTap(e) {
+                if (stopped || lock) return;
+                if (e.target && e.target.closest && e.target.closest('#introNext')) return;
+                if (!started) { start(); return; }
+                if (typing) { skipTyping(); return; }
+                introNextStep();
+            }
+
+            sec.addEventListener('pointerdown', onTap);
+            sec.addEventListener('keydown', start, { once: true });
+
+            window.__introType = {
+                stop: function () {
+                    stopped = true;
+                    typing = false;
+                    lock = false;
+                    clearTimeout(timer);
+                }
+            };
+        })();
+
+        /* ===== 音效：点击 + 水声（Web Audio 实时合成，不用外部音频文件） ===== */
+        (function bindSoundKit() {
+            let ac = null, noiseBuffer = null, water = null, outGain = null, muted = false;
+            let lastMoveAt = 0, lastPt = null;
+
+            /* 全部声音都从这一个总线上过，开关按钮只调这一处 */
+            function outNode(c) {
+                if (outGain) return outGain;
+                outGain = c.createGain();
+                outGain.gain.value = muted ? 0 : 1;
+                outGain.connect(c.destination);
+                window.__audioCore = window.__audioCore || {};
+                window.__audioCore.out = outGain;
+                return outGain;
+            }
+
+            function ctx() {
+                if (!ac) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (!AC) return null;
+                    ac = new AC();
+                    outNode(ac);
+                }
+                if (ac.state === 'suspended') ac.resume();
+                return ac;
+            }
+
+            function noiseBuf(c) {
+                if (noiseBuffer) return noiseBuffer;
+                const len = Math.floor(c.sampleRate * 2);
+                const b = c.createBuffer(1, len, c.sampleRate);
+                const d = b.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.9;
+                noiseBuffer = b;
+                return b;
+            }
+
+            /* 点击：一记很轻的“嗒”，带一点点水润尾音 */
+            function playClick() {
+                const c = ctx(); if (!c) return;
+                const t = c.currentTime;
+                const f0 = 760 + Math.random() * 160;
+
+                const osc = c.createOscillator();
+                const g = c.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f0, t);
+                osc.frequency.exponentialRampToValueAtTime(f0 * 0.56, t + 0.075);
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(0.085, t + 0.006);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+                osc.connect(g); g.connect(outNode(c));
+                osc.start(t); osc.stop(t + 0.15);
+
+                const src = c.createBufferSource();
+                src.buffer = noiseBuf(c);
+                const bp = c.createBiquadFilter();
+                bp.type = 'bandpass'; bp.frequency.value = 2100; bp.Q.value = 1.2;
+                const g2 = c.createGain();
+                g2.gain.setValueAtTime(0.045, t);
+                g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+                src.connect(bp); bp.connect(g2); g2.connect(outNode(c));
+                src.start(t); src.stop(t + 0.06);
+            }
+
+            /* 转场上色：一声由低往上扬的“呜——”，像魔法扫过去，尾端带几颗铃音 */
+            function playMagicUp(dur) {
+                const c = ctx(); if (!c) return;
+                const t = c.currentTime + 0.01;
+                const D = dur || 1.9;
+
+                const src = c.createBufferSource();
+                src.buffer = noiseBuf(c);
+                const bp = c.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.frequency.setValueAtTime(280, t);
+                bp.frequency.exponentialRampToValueAtTime(5200, t + D * 0.78);
+                bp.frequency.exponentialRampToValueAtTime(2400, t + D);
+                bp.Q.setValueAtTime(1.7, t);
+                bp.Q.linearRampToValueAtTime(0.6, t + D);
+                const g = c.createGain();
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(0.070, t + D * 0.40);
+                g.gain.exponentialRampToValueAtTime(0.026, t + D * 0.74);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + D);
+                src.connect(bp); bp.connect(g); g.connect(outNode(c));
+                src.start(t); src.stop(t + D + 0.05);
+
+                /* 低频一起往上抬，补上“呜”的身体感 */
+                const lo = c.createOscillator();
+                const lg = c.createGain();
+                lo.type = 'sine';
+                lo.frequency.setValueAtTime(150, t);
+                lo.frequency.exponentialRampToValueAtTime(430, t + D * 0.62);
+                lg.gain.setValueAtTime(0.0001, t);
+                lg.gain.exponentialRampToValueAtTime(0.030, t + D * 0.30);
+                lg.gain.exponentialRampToValueAtTime(0.0001, t + D * 0.85);
+                lo.connect(lg); lg.connect(outNode(c));
+                lo.start(t); lo.stop(t + D);
+
+                /* 上行的几颗魔法鈴音 */
+                const bells = [1046.5, 1318.5, 1568.0, 2093.0];
+                for (let i = 0; i < bells.length; i++) {
+                    const st = t + 0.24 + i * 0.17;
+                    const o = c.createOscillator();
+                    const gg = c.createGain();
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(bells[i], st);
+                    gg.gain.setValueAtTime(0.0001, st);
+                    gg.gain.exponentialRampToValueAtTime(0.017, st + 0.012);
+                    gg.gain.exponentialRampToValueAtTime(0.0001, st + 0.55);
+                    o.connect(gg); gg.connect(outNode(c));
+                    o.start(st); o.stop(st + 0.6);
+                }
+            }
+
+            /* 像素掉落：一颗“咕嘟”——低频往下滑，前面带一点颗粒感 */
+            function playGulp(c, t, amp) {
+                const f0 = 205 + Math.random() * 175;
+                const dur = 0.10 + Math.random() * 0.075;
+
+                const o = c.createOscillator();
+                const g = c.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(f0, t);
+                o.frequency.exponentialRampToValueAtTime(f0 * 0.42, t + dur);
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(amp, t + 0.012);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                o.connect(g); g.connect(outNode(c));
+                o.start(t); o.stop(t + dur + 0.02);
+
+                const src = c.createBufferSource();
+                src.buffer = noiseBuf(c);
+                const bp = c.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.frequency.value = 680 + Math.random() * 520;
+                bp.Q.value = 2.2;
+                const g2 = c.createGain();
+                g2.gain.setValueAtTime(amp * 0.5, t);
+                g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+                src.connect(bp); bp.connect(g2); g2.connect(outNode(c));
+                src.start(t); src.stop(t + 0.06);
+            }
+
+            /* 一串“咕噜咕噜”：在 dur 秒内随机落下一堆，越往后越密 */
+            function playRumble(dur, count) {
+                const c = ctx(); if (!c) return;
+                const t0 = c.currentTime + 0.01;
+                const n = count || Math.round(dur * 26);
+                for (let i = 0; i < n; i++) {
+                    const p = Math.pow(Math.random(), 0.72);
+                    playGulp(c, t0 + p * dur, 0.026 + Math.random() * 0.030);
+                }
+            }
+
+            window.__seasonSfx = { magic: playMagicUp, rumble: playRumble };
+            window.__audioCore = { ctx: ctx, noise: noiseBuf };
+
+            /* 水声：白噪声过滤成流水，音量与音色跟着鼠标速度走 */
+            function ensureWater() {
+                const c = ctx(); if (!c) return null;
+                if (water) return water;
+                const src = c.createBufferSource();
+                src.buffer = noiseBuf(c);
+                src.loop = true;
+                const band = c.createBiquadFilter();
+                band.type = 'bandpass'; band.frequency.value = 900; band.Q.value = 0.65;
+                const hp = c.createBiquadFilter();
+                hp.type = 'highpass'; hp.frequency.value = 420;
+                const g = c.createGain();
+                g.gain.value = 0.0001;
+                src.connect(band); band.connect(hp); hp.connect(g); g.connect(outNode(c));
+                src.start();
+                water = { src: src, band: band, hp: hp, gain: g };
+                return water;
+            }
+
+            function waterMove(speed01) {
+                const w = ensureWater();
+                if (!w || !ac) return;
+                const t = ac.currentTime;
+                w.gain.gain.setTargetAtTime(0.008 + speed01 * 0.092, t, 0.10);
+                w.band.frequency.setTargetAtTime(720 + speed01 * 1450, t, 0.12);
+                w.hp.frequency.setTargetAtTime(380 + speed01 * 320, t, 0.12);
+                lastMoveAt = performance.now();
+            }
+
+            function waterStop() {
+                if (!water || !ac) return;
+                water.gain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.18);
+            }
+
+            /* 所有可点的地方：按钮、季节卡片、中央素材、四周副本、大图遮罩 */
+            document.addEventListener('click', function (e) {
+                if (e.target && e.target.closest && e.target.closest('.sound-toggle')) return;
+                const el = e.target && e.target.closest
+                    ? e.target.closest('button, .card, .pile-item, .w-sat, .lightbox')
+                    : null;
+                if (!el) return;
+                if (el.classList.contains('w-sat') && el.dataset.wasDragged === '1') return;
+                playClick();
+            }, true);
+
+            /* 第一次交互时解锁音频（浏览器要求） */
+            document.addEventListener('pointerdown', function () {
+                const c = ctx();
+                if (c && c.resume) {
+                    c.resume().then(function () {
+                        if (window.__homeBgm) window.__homeBgm.retry();
+                    }).catch(function () {});
+                }
+            }, { passive: true });
+
+            /* 滚轮、按键也算一次“人在页面上”，浏览器才肯放声音 */
+            ['wheel', 'keydown', 'touchstart'].forEach(function (ev) {
+                document.addEventListener(ev, function () {
+                    const c = ctx();
+                    if (c && c.resume) {
+                        c.resume().then(function () {
+                            if (window.__homeBgm) window.__homeBgm.retry();
+                        }).catch(function () {});
+                    }
+                }, { passive: true });
+            });
+
+            /* 声音开关：一个按钮控制全部声音 */
+            function setMuted(v) {
+                muted = !!v;
+                document.body.classList.toggle('sound-off', muted);
+                const c = ctx();
+                if (c && outGain) {
+                    outGain.gain.cancelScheduledValues(c.currentTime);
+                    outGain.gain.setTargetAtTime(muted ? 0 : 1, c.currentTime, 0.07);
+                }
+                if (!muted && window.__homeBgm) window.__homeBgm.retry();
+                if (window.__seasonBgm) window.__seasonBgm.setMuted(muted);
+            }
+            window.__setSoundMuted = setMuted;
+            window.__isSoundMuted = function () { return muted; };
+
+            const soundBtn = document.getElementById('soundToggle');
+            if (soundBtn) {
+                soundBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setMuted(!muted);
+                });
+            }
+
+            const sec = document.querySelector('.season-select');
+            if (sec) {
+                sec.addEventListener('pointermove', function (e) {
+                    const now = performance.now();
+                    let sp = 0;
+                    if (lastPt) {
+                        const dx = e.clientX - lastPt.x;
+                        const dy = e.clientY - lastPt.y;
+                        const dt = Math.max(16, now - lastPt.t);
+                        sp = Math.min(1, (Math.sqrt(dx * dx + dy * dy) / dt) / 1.6);
+                    }
+                    lastPt = { x: e.clientX, y: e.clientY, t: now };
+                    waterMove(sp);
+                });
+
+                sec.addEventListener('pointerleave', function () {
+                    lastPt = null;
+                    waterStop();
+                });
+
+                setInterval(function () {
+                    if (lastMoveAt && performance.now() - lastMoveAt > 260) {
+                        lastMoveAt = 0;
+                        waterStop();
+                    }
+                }, 200);
+            }
+        })();
+
+        /* ===== 首页 BGM：先是寂静，视频停住、颜色定下来的那一瞬，万物生长 ===== */
+        (function bindHomeBgm() {
+            let master = null, conv = null;
+            let started = false, pending = false, startAt = 0;
+
+            function core() {
+                const a = window.__audioCore;
+                return a && a.ctx ? a.ctx() : null;
+            }
+
+            function makeIR(cc, sec) {
+                const len = Math.floor(cc.sampleRate * sec);
+                const b = cc.createBuffer(2, len, cc.sampleRate);
+                for (let ch = 0; ch < 2; ch++) {
+                    const d = b.getChannelData(ch);
+                    for (let i = 0; i < len; i++) {
+                        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+                    }
+                }
+                return b;
+            }
+
+            function ensureBus() {
+                const cc = core();
+                if (!cc) return null;
+                if (master) return cc;
+                master = cc.createGain();
+                master.gain.value = 0.6;
+                master.connect(window.__audioCore && window.__audioCore.out ? window.__audioCore.out : cc.destination);
+                conv = cc.createConvolver();
+                conv.buffer = makeIR(cc, 3.2);
+                const wet = cc.createGain();
+                wet.gain.value = 0.55;
+                conv.connect(wet);
+                wet.connect(master);
+                return cc;
+            }
+
+            /* 一根很软的弦：三根微失谐正弦叠在一起，慢起慢落 */
+            function pad(cc, freq, t, dur, amp) {
+                const lp = cc.createBiquadFilter();
+                lp.type = 'lowpass';
+                lp.frequency.value = 1900;
+                const g = cc.createGain();
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(amp, t + dur * 0.40);
+                g.gain.setValueAtTime(amp, t + dur * 0.64);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                const det = [[0, 1], [7, 0.55], [-7, 0.55]];
+                for (let i = 0; i < det.length; i++) {
+                    const o = cc.createOscillator();
+                    const w = cc.createGain();
+                    o.type = 'sine';
+                    o.frequency.value = freq * Math.pow(2, det[i][0] / 1200);
+                    w.gain.value = det[i][1];
+                    o.connect(w); w.connect(lp);
+                    o.start(t); o.stop(t + dur + 0.1);
+                }
+                lp.connect(g);
+                g.connect(master); g.connect(conv);
+            }
+
+            /* 一颗铃：亮、短、拖一点尾巴 */
+            function bell(cc, freq, t, amp, dur) {
+                const o = cc.createOscillator();
+                const g = cc.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(freq, t);
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(amp, t + 0.012);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                o.connect(g); g.connect(master); g.connect(conv);
+                o.start(t); o.stop(t + dur + 0.05);
+            }
+
+            /* 一记上扬的风：从很低扫到很高，把颜色“推”出来 */
+            function rise(cc, t, dur, amp) {
+                const src = cc.createBufferSource();
+                src.buffer = window.__audioCore.noise(cc);
+                const bp = cc.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.Q.value = 0.9;
+                bp.frequency.setValueAtTime(240, t);
+                bp.frequency.exponentialRampToValueAtTime(5400, t + dur);
+                const g = cc.createGain();
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(amp, t + dur * 0.70);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.30);
+                src.connect(bp); bp.connect(g);
+                g.connect(master); g.connect(conv);
+                src.start(t); src.stop(t + dur + 0.35);
+            }
+
+            function play() {
+                const cc = ensureBus();
+                if (!cc || started) return;
+                const h = document.querySelector('.home');
+                if (h && h.style.display === 'none') return;
+                if (cc.state !== 'running') {
+                    pending = true;
+                    cc.resume().catch(function () {});
+                    return;
+                }
+                started = true;
+                pending = false;
+                master.gain.cancelScheduledValues(cc.currentTime);
+                master.gain.setValueAtTime(0.6, cc.currentTime);
+
+                const t0 = cc.currentTime + 0.05;
+                startAt = cc.currentTime;
+
+                /* 一层极低的空气，视频一开始就有，轻到几乎只感觉得到 */
+                pad(cc, 55.00, t0, 17.0, 0.024);
+                pad(cc, 110.00, t0 + 0.06, 16.6, 0.015);
+                pad(cc, 82.41, t0 + 0.30, 16.6, 0.012);
+
+                /* 颜色刚开始渗出来的那一点上扬 */
+                rise(cc, t0 + 0.02, 1.35, 0.030);
+
+                /* 四颗很轻的铃，像第一滴水落下来 */
+                const early = [523.25, 659.25, 783.99, 1046.50];
+                for (let i = 0; i < early.length; i++) {
+                    bell(cc, early[i], t0 + 0.12 + i * 0.18, 0.0155, 1.3);
+                }
+
+                /* 薄薄一层底，跟着变色慢慢长出来 */
+                const ch0 = [130.81, 196.00, 329.63, 493.88];
+                for (let i = 0; i < ch0.length; i++) pad(cc, ch0[i], t0 + 0.58, 8.0, 0.014);
+
+                /* 颜色定下来的那一下：一层风 + 铃音上点 + 和弦涌起来 */
+                rise(cc, t0 + 3.00, 1.00, 0.032);
+                const arp = [523.25, 659.25, 783.99, 987.77, 1174.66];
+                for (let i = 0; i < arp.length; i++) {
+                    bell(cc, arp[i], t0 + 3.10 + i * 0.16, 0.0160, 1.2);
+                }
+
+                /* Cmaj9：第一口气，压在定格画面上 */
+                const ch1 = [130.81, 196.00, 329.63, 493.88, 587.33];
+                for (let i = 0; i < ch1.length; i++) pad(cc, ch1[i], t0 + 3.08, 7.0, 0.026);
+
+                /* Am9：往外推开一层 */
+                const ch2 = [110.00, 164.81, 261.63, 392.00, 493.88];
+                for (let i = 0; i < ch2.length; i++) pad(cc, ch2[i], t0 + 6.90, 6.6, 0.020);
+
+                /* Fmaj9：落回暖处，然后收 */
+                const ch3 = [87.31, 130.81, 220.00, 329.63, 392.00];
+                for (let i = 0; i < ch3.length; i++) pad(cc, ch3[i], t0 + 10.30, 5.8, 0.017);
+
+                /* 零星的光，散在整段里 */
+                const spark = [1567.98, 2093.00, 2637.02, 3135.96];
+                for (let i = 0; i < 8; i++) {
+                    bell(cc, spark[i % spark.length], t0 + 1.0 + i * 1.55 + Math.random() * 0.45, 0.0070, 1.5);
+                }
+
+                /* 收尾：整体呼吸着退下去，只剩一点点尾音 */
+                master.gain.setValueAtTime(0.6, t0 + 13.2);
+                master.gain.exponentialRampToValueAtTime(0.0001, t0 + 16.9);
+            }
+
+            function fadeOut(sec) {
+                const cc = core();
+                if (!master || !cc) return;
+                const t = cc.currentTime;
+                master.gain.cancelScheduledValues(t);
+                master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), t);
+                master.gain.exponentialRampToValueAtTime(0.0001, t + (sec || 0.8));
+            }
+
+            function retry() {
+                if (pending) {
+                    pending = false;
+                    play();
+                }
+            }
+
+            /* 从四季页回首页：曲子还没走完就接着放，走完了就从头再来 */
+            function restart() {
+                const cc = core();
+                if (!master || !cc) return;
+                if (started && cc.currentTime - startAt < 17.0) {
+                    master.gain.cancelScheduledValues(cc.currentTime);
+                    master.gain.setValueAtTime(0.0001, cc.currentTime);
+                    master.gain.exponentialRampToValueAtTime(0.6, cc.currentTime + 0.9);
+                    return;
+                }
+                master.gain.cancelScheduledValues(0);
+                master.gain.setValueAtTime(0.6, cc.currentTime);
+                started = false;
+                play();
+            }
+
+            window.__homeBgm = { start: play, stop: fadeOut, retry: retry, restart: restart };
+        })();
+
+        /* ===== 四季作品页 BGM：每一季只放自己那一首，进转场就停 ===== */
+        (function bindSeasonBgm() {
+            const SRC = {
+                spring: 'audio/spring-bgm.mp3',
+                summer: 'audio/summer-bgm.mp3',
+                autumn: 'audio/autumn-bgm.mp3',
+                winter: 'audio/winter-bgm.mp3'
+            };
+            const VOL = 0.42;
+            let el = null, cur = null, timer = null, muted = false, pending = null, tries = 0;
+
+            function ensure() {
+                if (!el) {
+                    el = new Audio();
+                    el.loop = true;
+                    el.preload = 'auto';
+                    el.volume = 0;
+                }
+                return el;
+            }
+
+            function fadeTo(target, ms, done) {
+                const a = ensure();
+                if (timer) { clearInterval(timer); timer = null; }
+                const from = a.volume;
+                const t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+                timer = setInterval(function () {
+                    const now = (window.performance && performance.now) ? performance.now() : Date.now();
+                    const p = Math.min(1, (now - t0) / ms);
+                    a.volume = Math.max(0, Math.min(1, from + (target - from) * p));
+                    if (p >= 1) {
+                        clearInterval(timer);
+                        timer = null;
+                        if (done) done();
+                    }
+                }, 40);
+            }
+
+            function play(name) {
+                const src = SRC[name];
+                if (!src) return;
+                const a = ensure();
+                if (cur === name && !a.paused) {
+                    fadeTo(muted ? 0 : VOL, 700);
+                    return;
+                }
+                cur = name;
+                if (timer) { clearInterval(timer); timer = null; }
+                a.pause();
+                if (a.src.indexOf(src) === -1) a.src = src;
+                a.currentTime = 0;
+                a.muted = muted;
+                a.volume = 0;
+                const p = a.play();
+                if (p && p.catch) p.catch(function () {
+                    /* 浏览器拦了自动播放：等下一次点击再补一次 */
+                    if (tries < 3) { pending = name; tries++; }
+                });
+                fadeTo(muted ? 0 : VOL, 1500);
+            }
+
+            function stop(ms) {
+                cur = null;
+                pending = null;
+                const a = el;
+                if (!a) return;
+                fadeTo(0, ms || 500, function () { a.pause(); });
+            }
+
+            function setMuted(v) {
+                muted = !!v;
+                if (el) el.muted = muted;
+            }
+
+            document.addEventListener('pointerdown', function () {
+                if (!pending) return;
+                const n = pending;
+                pending = null;
+                play(n);
+            }, { passive: true });
+
+            window.__seasonBgm = { play: play, stop: stop, setMuted: setMuted };
+        })();
+
+        /* ===== 树洞背景：四团柔光在纸面上慢慢游 ===== */
+        (function bindTreeholeFlow() {
+            const cv = document.getElementById('treeholeFlow');
+            if (!cv) return;
+            const g = cv.getContext('2d');
+            let raf = 0, t0 = 0, on = false;
+
+            const blobs = [
+                { x: 0.30, y: 0.32, r: 0.48, col: [208, 224, 202], ax: 0.13, ay: 0.09, ph: 0.0, sp: 0.085 },
+                { x: 0.70, y: 0.24, r: 0.42, col: [240, 226, 212], ax: 0.11, ay: 0.11, ph: 1.9, sp: 0.072 },
+                { x: 0.56, y: 0.72, r: 0.52, col: [210, 221, 238], ax: 0.10, ay: 0.08, ph: 3.6, sp: 0.062 },
+                { x: 0.14, y: 0.80, r: 0.38, col: [244, 234, 214], ax: 0.12, ay: 0.07, ph: 5.1, sp: 0.078 }
+            ];
+
+            function fit() {
+                const w = Math.max(2, Math.round(cv.clientWidth / 3));
+                const h = Math.max(2, Math.round(cv.clientHeight / 3));
+                if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+            }
+
+            function frame(ts) {
+                if (!on) return;
+                if (!t0) t0 = ts;
+                const t = (ts - t0) / 1000;
+                fit();
+                const W = cv.width, H = cv.height;
+                g.clearRect(0, 0, W, H);
+                for (let i = 0; i < blobs.length; i++) {
+                    const b = blobs[i];
+                    const cx = (b.x + Math.sin(t * b.sp + b.ph) * b.ax) * W;
+                    const cy = (b.y + Math.cos(t * b.sp * 0.8 + b.ph) * b.ay) * H;
+                    const rr = b.r * Math.min(W, H) * 1.4;
+                    const grd = g.createRadialGradient(cx, cy, 0, cx, cy, rr);
+                    grd.addColorStop(0, 'rgba(' + b.col[0] + ',' + b.col[1] + ',' + b.col[2] + ',0.55)');
+                    grd.addColorStop(0.55, 'rgba(' + b.col[0] + ',' + b.col[1] + ',' + b.col[2] + ',0.22)');
+                    grd.addColorStop(1, 'rgba(' + b.col[0] + ',' + b.col[1] + ',' + b.col[2] + ',0)');
+                    g.fillStyle = grd;
+                    g.beginPath();
+                    g.arc(cx, cy, rr, 0, Math.PI * 2);
+                    g.fill();
+                }
+                raf = requestAnimationFrame(frame);
+            }
+
+            window.__treeholeFlow = {
+                start: function () {
+                    if (on) return;
+                    on = true;
+                    t0 = 0;
+                    fit();
+                    raf = requestAnimationFrame(frame);
+                },
+                stop: function () {
+                    on = false;
+                    if (raf) cancelAnimationFrame(raf);
+                    raf = 0;
+                    if (g) g.clearRect(0, 0, cv.width, cv.height);
+                }
+            };
+        })();
+
+        /* ===== 树洞：打字机 ===== */
+        (function bindTreehole() {
+            const sec = document.getElementById('treehole');
+            if (!sec) return;
+            const stage = sec.querySelector('.treehole-stage');
+            const paper = document.getElementById('treeholePaper');
+            const input = document.getElementById('treeholeInput');
+            const keyLayer = document.getElementById('keyLayer');
+            const danmaku = document.getElementById('treeholeDanmaku');
+            const headLayer = document.getElementById('headLayer');
+            let headTimer = 0;
+            const MAX = 80;
+            const STORE = 'snail_treehole_v1';
+
+            /* 键帽中心坐标，按 1179x641 原图量出来的百分比 */
+            const KEY_POS = {
+                q: [30.96, 61.00], w: [35.20, 61.00], e: [39.44, 61.00], r: [43.68, 61.00], t: [47.92, 61.00],
+                y: [52.16, 61.00], u: [56.40, 61.00], i: [60.64, 61.00], o: [64.80, 61.00], p: [69.13, 61.00],
+                a: [30.45, 67.55], s: [34.69, 67.55], d: [38.93, 67.55], f: [43.17, 67.55], g: [47.41, 67.55],
+                h: [51.65, 67.55], j: [55.89, 67.55], k: [60.14, 67.55], l: [64.38, 67.55],
+                z: [30.19, 74.10], x: [34.44, 74.10], c: [38.76, 74.10], v: [43.00, 74.10], b: [47.24, 74.10],
+                n: [51.48, 74.10], m: [55.73, 74.10], ',': [60.05, 74.10], '.': [64.29, 74.10],
+                ' ': [50.04, 80.34, 'wide'],
+                backspace: [69.21, 67.55]
+            };
+            const dotCache = {};
+            let lastLen = 0;
+            let lastKeySfx = 0;
+
+            function audioOut() {
+                const a = window.__audioCore;
+                if (!a || !a.ctx) return null;
+                const c = a.ctx();
+                if (!c) return null;
+                return { c: c, out: a.out || c.destination };
+            }
+
+            /* 键击：短噪声 + 一记闷闷的低频 */
+            function sfxKey(kind) {
+                const o = audioOut();
+                if (!o) return;
+                const c = o.c, out = o.out, t = c.currentTime;
+                const len = 900;
+                const buf = c.createBuffer(1, len, c.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
+                const src = c.createBufferSource();
+                src.buffer = buf;
+                const bp = c.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.Q.value = 0.85;
+                bp.frequency.value = kind === 'space' ? 820 : (1500 + Math.random() * 1000);
+                const g = c.createGain();
+                g.gain.setValueAtTime(kind === 'back' ? 0.5 : 0.75, t);
+                g.gain.exponentialRampToValueAtTime(0.0008, t + 0.07);
+                src.connect(bp); bp.connect(g); g.connect(out);
+                src.start(t); src.stop(t + 0.09);
+
+                const osc = c.createOscillator();
+                osc.type = 'sine';
+                const f0 = kind === 'space' ? 105 : (kind === 'back' ? 120 : 175);
+                osc.frequency.setValueAtTime(f0, t);
+                osc.frequency.exponentialRampToValueAtTime(58, t + 0.055);
+                const g2 = c.createGain();
+                g2.gain.setValueAtTime(kind === 'space' ? 0.11 : 0.15, t);
+                g2.gain.exponentialRampToValueAtTime(0.0008, t + 0.08);
+                osc.connect(g2); g2.connect(out);
+                osc.start(t); osc.stop(t + 0.1);
+            }
+
+            /* 回车：一声很轻的铃 + 纸被拉走的一点沙沙 */
+            function sfxCaster() {
+                const o = audioOut();
+                if (!o) return;
+                const c = o.c, out = o.out, t = c.currentTime;
+                [1318.51, 1975.53].forEach(function (f, i) {
+                    const osc = c.createOscillator();
+                    osc.type = 'sine';
+                    osc.frequency.value = f;
+                    const g = c.createGain();
+                    g.gain.setValueAtTime(0.0001, t + i * 0.03);
+                    g.gain.exponentialRampToValueAtTime(i ? 0.035 : 0.085, t + i * 0.03 + 0.006);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.03 + 1.25);
+                    osc.connect(g); g.connect(out);
+                    osc.start(t + i * 0.03); osc.stop(t + i * 0.03 + 1.35);
+                });
+                const len = Math.floor(c.sampleRate * 0.5);
+                const buf = c.createBuffer(1, len, c.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) {
+                    const e = Math.min(1, i / (len * 0.3)) * Math.pow(1 - i / len, 2);
+                    d[i] = (Math.random() * 2 - 1) * e;
+                }
+                const src = c.createBufferSource();
+                src.buffer = buf;
+                const hp = c.createBiquadFilter();
+                hp.type = 'highpass';
+                hp.frequency.value = 2400;
+                const g = c.createGain();
+                g.gain.value = 0.14;
+                src.connect(hp); hp.connect(g); g.connect(out);
+                src.start(t + 0.02); src.stop(t + 0.55);
+            }
+
+            function kickHead() {
+                if (!headLayer) return;
+                headLayer.classList.add('is-press');
+                clearTimeout(headTimer);
+                headTimer = setTimeout(function () { headLayer.classList.remove('is-press'); }, 72);
+            }
+
+            function flashKey(k) {
+                kickHead();
+                const pos = KEY_POS[k];
+                if (!pos) return;
+                let dot = dotCache[k];
+                if (!dot) {
+                    dot = document.createElement('i');
+                    dot.className = 'key-dot' + (pos[2] === 'wide' ? ' is-wide' : '');
+                    dot.style.left = pos[0] + '%';
+                    dot.style.top = pos[1] + '%';
+                    keyLayer.appendChild(dot);
+                    dotCache[k] = dot;
+                }
+                dot.classList.remove('is-down');
+                void dot.offsetWidth;
+                dot.classList.add('is-down');
+            }
+
+            function render() {
+                const v = input.value.slice(0, MAX);
+                paper.textContent = '';
+                paper.appendChild(document.createTextNode(v));
+                const caret = document.createElement('i');
+                caret.className = 'caret';
+                paper.appendChild(caret);
+
+                /* 纸一开始只露出很窄一条，随着打字往下越露越多，写满了才往上卷 */
+                requestAnimationFrame(function () {
+                    const box = paper.parentElement;
+                    if (!box) return;
+                    const stageH = box.parentElement ? box.parentElement.clientHeight : 0;
+                    if (!stageH) return;
+                    const minH = stageH * 0.115;
+                    const maxH = stageH * 0.246;
+                    const need = paper.offsetHeight + stageH * 0.05;
+                    const h = Math.max(minH, Math.min(maxH, need));
+                    box.style.height = h + 'px';
+
+                    const avail = h - stageH * 0.045;
+                    const over = Math.max(0, paper.offsetHeight - avail);
+                    paper.style.transform = 'translateY(' + (-Math.round(over)) + 'px)';
+                });
+            }
+
+            function save(text) {
+                try {
+                    const arr = JSON.parse(localStorage.getItem(STORE) || '[]');
+                    arr.push(text);
+                    while (arr.length > 40) arr.shift();
+                    localStorage.setItem(STORE, JSON.stringify(arr));
+                } catch (e) {}
+            }
+
+            function spawnDanmu(text, mine, delay) {
+                const el = document.createElement('div');
+                el.className = 'tk-danmu' + (mine ? ' is-mine' : '');
+                el.textContent = text;
+                el.style.top = (7 + Math.random() * 76) + '%';
+                el.style.left = '100%';
+                el.style.animationDelay = (delay || 0) + 'ms';
+                danmaku.appendChild(el);
+                const travel = -(window.innerWidth + el.offsetWidth + 60);
+                el.style.setProperty('--tk-travel', travel + 'px');
+                el.style.animationDuration = (13 + Math.random() * 7) + 's';
+                el.addEventListener('animationend', function () { el.remove(); });
+            }
+
+            function cast() {
+                const txt = input.value.trim();
+                if (!txt) {
+                    sfxCaster();
+                    return;
+                }
+                input.value = '';
+                render();
+                sfxCaster();
+                spawnDanmu(txt, true);
+                save(txt);
+                stage.classList.add('is-casting');
+                setTimeout(function () { stage.classList.remove('is-casting'); }, 700);
+            }
+
+            function replay() {
+                let arr = [];
+                try { arr = JSON.parse(localStorage.getItem(STORE) || '[]'); } catch (e) { arr = []; }
+                if (!arr.length) return;
+                arr.slice(-12).forEach(function (t, i) {
+                    setTimeout(function () { spawnDanmu(t, false); }, 700 + i * 1500);
+                });
+            }
+
+            let composing = false;
+
+            input.addEventListener('compositionstart', function () { composing = true; });
+            input.addEventListener('compositionend', function () {
+                composing = false;
+                if (input.value.length > MAX) input.value = input.value.slice(0, MAX);
+                render();
+            });
+
+            input.addEventListener('input', function () {
+                if (!composing && input.value.length > MAX) input.value = input.value.slice(0, MAX);
+                render();
+                /* 中文输入法上屏时 keydown 是 Process，这里补一记键击 */
+                const grew = input.value.length > lastLen;
+                lastLen = input.value.length;
+                if (grew && Date.now() - lastKeySfx > 240) {
+                    const pool = Object.keys(KEY_POS).filter(function (k) { return k !== ' ' && k !== 'backspace'; });
+                    const rk = pool[Math.floor(Math.random() * pool.length)];
+                    flashKey(rk);
+                    sfxKey('key');
+                    lastKeySfx = Date.now();
+                }
+            });
+
+            sec.addEventListener('keydown', function (e) {
+                const k = e.key;
+                if (k === 'Escape') {
+                    e.preventDefault();
+                    leaveTreehole('winter');
+                    return;
+                }
+                if (k === 'Enter') {
+                    e.preventDefault();
+                    cast();
+                    return;
+                }
+                if (k === 'Backspace') {
+                    flashKey('backspace');
+                    sfxKey('back');
+                    lastKeySfx = Date.now();
+                    return;
+                }
+                if (k === ' ') {
+                    flashKey(' ');
+                    sfxKey('space');
+                    lastKeySfx = Date.now();
+                    return;
+                }
+                if (k && k.length === 1) {
+                    const low = k.toLowerCase();
+                    flashKey(low);
+                    sfxKey('key');
+                    lastKeySfx = Date.now();
+                }
+            });
+
+            /* 点页面任何地方都重新聚焦，避免打字打丢 */
+            sec.addEventListener('pointerdown', function (e) {
+                if (e.target.closest('button')) return;
+                setTimeout(function () { try { input.focus(); } catch (err) {} }, 0);
+            });
+
+            window.__treehole = {
+                cast: cast,
+                enter: function () {
+                    input.value = '';
+                    const box = paper.parentElement;
+                    if (box) box.style.height = '';
+                    paper.style.transform = '';
+                    render();
+                    if (window.__treeholeFlow) window.__treeholeFlow.start();
+                    if (window.__ambient) window.__ambient.start('treehole');
+                    setTimeout(function () { try { input.focus(); } catch (e) {} }, 300);
+                    replay();
+                },
+                leave: function () {
+                    try { input.blur(); } catch (e) {}
+                    danmaku.innerHTML = '';
+                    if (window.__treeholeFlow) window.__treeholeFlow.stop();
+                    if (window.__ambient) window.__ambient.stop();
+                }
+            };
+        })();
+
+        /* ===== 树洞信箱：存信 / 取信 完整流程 ===== */
+        (function bindMailFlow() {
+            /* 覆盖层 HTML 在本脚本之后，等 DOM 就绪再初始化 */
+            function boot() {
+            const overlay = document.getElementById('mailFlow');
+            if (!overlay) return;
+            const $ = function (id) { return document.getElementById(id); };
+            const steps = {};
+            overlay.querySelectorAll('.mf-step').forEach(function (s) { steps[s.dataset.step] = s; });
+
+            const MAIL_KEY = 'snail_mailbox_v1';
+            const SEASON_NAME = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
+            const SEASON_IMG = {
+                spring: 'img/season/tight/snail-spring.png',
+                summer: 'img/season/tight/snail-summer.png',
+                autumn: 'img/season/tight/snail-autumn.png',
+                winter: 'img/season/tight/snail-winter.png'
+            };
+
+            let mode = 'save';
+            let season = 'spring';
+            let currentUser = '';
+            let currentLetters = [];
+            let sealP = 0;
+            let sealDragging = false;
+            let sealStartX = 0;
+            let sealStartP = 0;
+            let sealDone = false;
+            let openP = 0;
+            let openDragging = false;
+            let openStartX = 0;
+            let openStartP = 0;
+            let openDone = false;
+            let openLastTear = 0;
+            let currentOpenLetter = null;
+            let knockState = 'idle'; /* idle | waiting | knocking | done */
+            let timers = [];
+
+            function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }
+            function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+            /* ---------- 本地存储 ---------- */
+            function loadDB() {
+                try { return JSON.parse(localStorage.getItem(MAIL_KEY) || '{"users":{}}'); }
+                catch (e) { return { users: {} }; }
+            }
+            function saveDB(db) {
+                try { localStorage.setItem(MAIL_KEY, JSON.stringify(db)); } catch (e) {}
+            }
+            function getUser(name) {
+                const db = loadDB();
+                return db.users[name] || null;
+            }
+
+            /* ---------- 音效（复用 __audioCore，全部实时合成） ---------- */
+            function audio() {
+                const a = window.__audioCore;
+                if (!a || !a.ctx) return null;
+                const c = a.ctx();
+                if (!c) return null;
+                if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
+                return { c: c, out: a.out || c.destination };
+            }
+            function noiseBuffer(c, dur, decayPow) {
+                const len = Math.floor(c.sampleRate * dur);
+                const buf = c.createBuffer(1, len, c.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decayPow || 2);
+                return buf;
+            }
+            function sfxKnock() {
+                const o = audio(); if (!o) return;
+                const c = o.c, out = o.out;
+                [0, 0.46].forEach(function (delay) {
+                    const t = c.currentTime + delay;
+                    const osc = c.createOscillator();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(110, t);
+                    osc.frequency.exponentialRampToValueAtTime(48, t + 0.12);
+                    const g = c.createGain();
+                    g.gain.setValueAtTime(0.0001, t);
+                    g.gain.exponentialRampToValueAtTime(0.5, t + 0.012);
+                    g.gain.exponentialRampToValueAtTime(0.0008, t + 0.18);
+                    osc.connect(g); g.connect(out);
+                    osc.start(t); osc.stop(t + 0.2);
+                    const src = c.createBufferSource();
+                    src.buffer = noiseBuffer(c, 0.08, 3);
+                    const bp = c.createBiquadFilter();
+                    bp.type = 'bandpass'; bp.frequency.value = 320; bp.Q.value = 1.2;
+                    const ng = c.createGain();
+                    ng.gain.setValueAtTime(0.25, t);
+                    ng.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+                    src.connect(bp); bp.connect(ng); ng.connect(out);
+                    src.start(t); src.stop(t + 0.09);
+                });
+            }
+            function sfxCreak(dur) {
+                const o = audio(); if (!o) return;
+                const c = o.c, out = o.out, t = c.currentTime;
+                const d = dur || 0.9;
+                const src = c.createBufferSource();
+                src.buffer = noiseBuffer(c, d, 1.2);
+                const bp = c.createBiquadFilter();
+                bp.type = 'bandpass'; bp.Q.value = 6;
+                bp.frequency.setValueAtTime(180, t);
+                bp.frequency.linearRampToValueAtTime(420, t + d * 0.5);
+                bp.frequency.linearRampToValueAtTime(240, t + d);
+                const g = c.createGain();
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.linearRampToValueAtTime(0.12, t + 0.15);
+                g.gain.linearRampToValueAtTime(0.0001, t + d);
+                src.connect(bp); bp.connect(g); g.connect(out);
+                src.start(t); src.stop(t + d + 0.05);
+            }
+            function sfxPaper(dur, vol) {
+                const o = audio(); if (!o) return;
+                const c = o.c, out = o.out, t = c.currentTime;
+                const d = dur || 0.5;
+                const src = c.createBufferSource();
+                src.buffer = noiseBuffer(c, d, 1.6);
+                const hp = c.createBiquadFilter();
+                hp.type = 'highpass'; hp.frequency.value = 1800;
+                const g = c.createGain();
+                g.gain.value = vol || 0.12;
+                src.connect(hp); hp.connect(g); g.connect(out);
+                src.start(t); src.stop(t + d);
+            }
+            function sfxPop() {
+                const o = audio(); if (!o) return;
+                const c = o.c, out = o.out, t = c.currentTime;
+                const osc = c.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(420, t);
+                osc.frequency.exponentialRampToValueAtTime(760, t + 0.1);
+                const g = c.createGain();
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(0.18, t + 0.015);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+                osc.connect(g); g.connect(out);
+                osc.start(t); osc.stop(t + 0.18);
+            }
+            function sfxClose() {
+                const o = audio(); if (!o) return;
+                const c = o.c, out = o.out, t = c.currentTime;
+                const osc = c.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(95, t);
+                osc.frequency.exponentialRampToValueAtTime(42, t + 0.16);
+                const g = c.createGain();
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(0.45, t + 0.015);
+                g.gain.exponentialRampToValueAtTime(0.0008, t + 0.22);
+                osc.connect(g); g.connect(out);
+                osc.start(t); osc.stop(t + 0.24);
+                sfxCreak(0.5);
+            }
+            function sfxFly() {
+                const o = audio(); if (!o) return;
+                const c = o.c, out = o.out, t = c.currentTime;
+                const src = c.createBufferSource();
+                src.buffer = noiseBuffer(c, 1.3, 1.4);
+                const bp = c.createBiquadFilter();
+                bp.type = 'bandpass'; bp.Q.value = 1.4;
+                bp.frequency.setValueAtTime(500, t);
+                bp.frequency.exponentialRampToValueAtTime(1800, t + 1.1);
+                const g = c.createGain();
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.linearRampToValueAtTime(0.1, t + 0.3);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+                src.connect(bp); bp.connect(g); g.connect(out);
+                src.start(t); src.stop(t + 1.35);
+            }
+            /* 撕胶带/撕纸：带通噪声 + 方波 LFO 做出颗粒撕裂感 */
+            function sfxTear() {
+                const o = audio(); if (!o) return;
+                const c = o.c, out = o.out, t = c.currentTime;
+                const d = 0.72;
+                const src = c.createBufferSource();
+                src.buffer = noiseBuffer(c, d, 0.7);
+                const bp = c.createBiquadFilter();
+                bp.type = 'bandpass'; bp.Q.value = 1.1;
+                bp.frequency.setValueAtTime(2500, t);
+                bp.frequency.exponentialRampToValueAtTime(750, t + d);
+                const g = c.createGain();
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.linearRampToValueAtTime(0.13, t + 0.05);
+                g.gain.setValueAtTime(0.13, t + d - 0.1);
+                g.gain.linearRampToValueAtTime(0.0001, t + d);
+                const lfo = c.createOscillator();
+                lfo.type = 'square';
+                lfo.frequency.value = 24;
+                const lfoGain = c.createGain();
+                lfoGain.gain.value = 0.06;
+                lfo.connect(lfoGain);
+                lfoGain.connect(g.gain);
+                src.connect(bp); bp.connect(g); g.connect(out);
+                src.start(t); lfo.start(t);
+                src.stop(t + d + 0.05); lfo.stop(t + d + 0.05);
+            }
+
+            /* ---------- 步骤切换 / 开关 ---------- */
+            function showStep(name) {
+                Object.keys(steps).forEach(function (k) {
+                    steps[k].classList.toggle('is-active', k === name);
+                });
+            }
+            function open(m) {
+                mode = m;
+                clearTimers();
+                resetFlow();
+                overlay.classList.add('is-open');
+                overlay.setAttribute('aria-hidden', 'false');
+                showStep('select');
+                /* 焦点移进弹窗，避免回车误触背后的树洞按钮 */
+                later(function () {
+                    const first = overlay.querySelector('.mf-snail');
+                    if (first) { try { first.focus(); } catch (e) {} }
+                }, 350);
+            }
+            function close() {
+                clearTimers();
+                overlay.classList.remove('is-open');
+                overlay.setAttribute('aria-hidden', 'true');
+                resetFlow();
+            }
+            function resetFlow() {
+                sealP = 0; sealDone = false; sealDragging = false;
+                const strip = $('mfSealStrip');
+                if (strip) { strip.style.transition = ''; strip.style.clipPath = 'inset(0 100% 0 0)'; }
+                const letter = $('mfLetter');
+                if (letter) { letter.classList.remove('is-in'); letter.style.opacity = ''; }
+                const env = $('mfEnvelope');
+                if (env) env.classList.remove('is-sealed');
+                const flyEnv = $('mfFlyingEnv');
+                if (flyEnv) flyEnv.classList.remove('is-flying');
+                const flyDoor = $('mfFlyDoor');
+                if (flyDoor) { flyDoor.src = 'img/treehole/door-open.png'; flyDoor.style.opacity = ''; }
+                const handle = $('mfSealHandle');
+                if (handle) handle.classList.remove('is-hidden');
+                const doorOpen = $('mfDoorOpen'), doorClosed = $('mfDoorClosed');
+                if (doorOpen) doorOpen.classList.remove('is-open');
+                if (doorClosed) doorClosed.classList.remove('is-show', 'is-clickable', 'is-knocking');
+                const bubble = $('mfBubble');
+                if (bubble) bubble.classList.remove('is-show');
+                const actor = $('mfSnailActor');
+                if (actor) actor.classList.remove('is-walk', 'is-knock', 'is-out', 'is-walk-back', 'is-emerge', 'is-back-in');
+                const hint = $('mfKnockHint');
+                if (hint) hint.classList.remove('is-show');
+                knockState = 'idle';
+                $('mfAuthErr').textContent = '';
+                $('mfUser').value = ''; $('mfPass').value = ''; $('mfPass2').value = '';
+                $('mfLetterList').innerHTML = '';
+                $('mfSealTip').textContent = '按住胶条，从左往右滑，把信封粘好';
+                openP = 0; openDone = false; openDragging = false; openLastTear = 0;
+                const openStrip = $('mfOpenStrip');
+                if (openStrip) { openStrip.style.transition = ''; openStrip.style.clipPath = 'inset(0 0 0 0)'; }
+                const openEnv = $('mfOpenEnv');
+                if (openEnv) openEnv.classList.remove('is-opened', 'is-gone');
+                const openHandle = $('mfOpenHandle');
+                if (openHandle) openHandle.classList.remove('is-hidden');
+                const openTip = $('mfOpenTip');
+                if (openTip) openTip.textContent = '按住胶条，从左往右滑，把信撕开';
+            }
+
+            /* ---------- 选蜗牛 → 敲门 → 问话 ---------- */
+            overlay.querySelectorAll('.mf-snail').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    season = btn.dataset.season;
+                    $('mfSnailActor').src = SEASON_IMG[season];
+                    showStep('knock');
+                    runKnock();
+                });
+            });
+
+            function runKnock() {
+                const doorClosed = $('mfDoorClosed'), doorOpen = $('mfDoorOpen');
+                const actor = $('mfSnailActor'), bubble = $('mfBubble'), hint = $('mfKnockHint');
+                doorClosed.classList.remove('is-show', 'is-clickable', 'is-knocking');
+                doorOpen.classList.remove('is-open');
+                bubble.classList.remove('is-show');
+                actor.classList.remove('is-emerge', 'is-back-in');
+                if (hint) hint.classList.remove('is-show');
+                knockState = 'waiting';
+                requestAnimationFrame(function () {
+                    doorClosed.classList.add('is-show', 'is-clickable');
+                    if (hint) hint.classList.add('is-show');
+                });
+            }
+
+            /* 用户轻点门 → 咚咚两声 → 门开 → 蜗牛从门里出来 → 问话 */
+            function startKnock() {
+                if (knockState !== 'waiting') return;
+                knockState = 'knocking';
+                const doorClosed = $('mfDoorClosed'), hint = $('mfKnockHint');
+                if (hint) hint.classList.remove('is-show');
+                doorClosed.classList.remove('is-clickable');
+                doorClosed.classList.add('is-knocking');
+                sfxKnock();
+                later(function () {
+                    doorClosed.classList.remove('is-knocking');
+                    doorClosed.classList.remove('is-show');
+                    $('mfDoorOpen').classList.add('is-open');
+                    sfxCreak(1.0);
+                }, 920);
+                later(function () {
+                    $('mfSnailActor').classList.add('is-emerge');
+                    sfxPaper(0.5, 0.07);
+                }, 1780);
+                later(function () {
+                    knockState = 'done';
+                    typeBubble(mode === 'save' ? '请问你是来存信件的吗？' : '请问你是来取信件的吗？');
+                }, 2900);
+            }
+            $('mfDoorClosed').addEventListener('click', startKnock);
+
+            function typeBubble(text) {
+                const bubble = $('mfBubble'), el = $('mfBubbleText');
+                bubble.classList.add('is-show');
+                sfxPop();
+                el.textContent = '';
+                let i = 0;
+                (function step() {
+                    if (i <= text.length) {
+                        el.textContent = text.slice(0, i);
+                        i++;
+                        later(step, 95);
+                    }
+                })();
+            }
+
+            $('mfNo').addEventListener('click', function () {
+                const actor = $('mfSnailActor'), bubble = $('mfBubble');
+                bubble.classList.remove('is-show');
+                actor.classList.remove('is-emerge');
+                actor.classList.add('is-back-in');
+                sfxPaper(0.4, 0.08);
+                later(function () {
+                    $('mfDoorOpen').classList.remove('is-open');
+                    $('mfDoorClosed').classList.add('is-show');
+                    sfxClose();
+                }, 780);
+                later(function () { close(); }, 1850);
+            });
+
+            $('mfYes').addEventListener('click', function () {
+                $('mfBubble').classList.remove('is-show');
+                openAuth();
+            });
+
+            /* ---------- 账号 ---------- */
+            function openAuth() {
+                showStep('auth');
+                const isSave = mode === 'save';
+                $('mfAuthTitle').textContent = isSave ? '设置你的信箱密码' : '取你的信';
+                $('mfAuthSub').textContent = isSave ? '用用户名和密码，以后来取信' : '输入你存信时用的用户名和密码';
+                $('mfAuthOk').textContent = isSave ? '进入信箱' : '取出信件';
+                $('mfAuthErr').textContent = '';
+                $('mfUser').value = ''; $('mfPass').value = ''; $('mfPass2').value = '';
+                $('mfConfirmRow').style.display = isSave ? '' : 'none';
+                later(function () { try { $('mfUser').focus(); } catch (e) {} }, 350);
+            }
+
+            $('mfUser').addEventListener('input', function () {
+                if (mode !== 'save') return;
+                const name = $('mfUser').value.trim();
+                const exists = name && getUser(name);
+                if (exists) {
+                    $('mfConfirmRow').style.display = 'none';
+                    $('mfAuthTitle').textContent = '欢迎回来';
+                    $('mfAuthSub').textContent = '输入你的密码，把信存进去';
+                } else {
+                    $('mfConfirmRow').style.display = '';
+                    $('mfAuthTitle').textContent = '设置你的信箱密码';
+                    $('mfAuthSub').textContent = '用用户名和密码，以后来取信';
+                }
+            });
+
+            $('mfAuthBack').addEventListener('click', function () { showStep('select'); });
+
+            /* 账号表单里按回车直接提交 */
+            ['mfUser', 'mfPass', 'mfPass2'].forEach(function (id) {
+                $(id).addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') { e.preventDefault(); $('mfAuthOk').click(); }
+                });
+            });
+
+            $('mfAuthOk').addEventListener('click', function () {
+                const name = $('mfUser').value.trim();
+                const pass = $('mfPass').value;
+                const pass2 = $('mfPass2').value;
+                const err = $('mfAuthErr');
+                if (!name) { err.textContent = '先给自己起个用户名吧'; return; }
+                if (name.length > 16) { err.textContent = '用户名最多 16 个字'; return; }
+                if (!pass) { err.textContent = '密码不能为空'; return; }
+
+                const db = loadDB();
+                const user = db.users[name];
+
+                if (mode === 'load') {
+                    if (!user) { err.textContent = '没有找到这个用户名，先去存一封信吧'; return; }
+                    if (user.pass !== pass) { err.textContent = '密码不对，再想想'; return; }
+                    currentUser = name;
+                    currentLetters = user.letters || [];
+                    openList();
+                    return;
+                }
+
+                if (user) {
+                    if (user.pass !== pass) { err.textContent = '密码不对，再想想'; return; }
+                    currentUser = name;
+                } else {
+                    if (pass.length < 3) { err.textContent = '密码至少 3 位'; return; }
+                    if (pass !== pass2) { err.textContent = '两次输入的密码不一样'; return; }
+                    db.users[name] = { pass: pass, letters: [] };
+                    saveDB(db);
+                    currentUser = name;
+                }
+                startSeal();
+            });
+
+            /* ---------- 存信：信纸滑入 + 滑动封口 ---------- */
+            function startSeal() {
+                const input = document.getElementById('treeholeInput');
+                const text = (input && input.value ? input.value : '').trim();
+                if (!text) {
+                    close();
+                    showToast('先在打字机上写点什么，再存进信箱哦');
+                    return;
+                }
+                $('mfLetterText').textContent = text;
+                showStep('seal');
+                sealP = 0; sealDone = false;
+                const strip = $('mfSealStrip');
+                strip.style.transition = '';
+                strip.style.clipPath = 'inset(0 100% 0 0)';
+                const letter = $('mfLetter');
+                letter.classList.remove('is-in');
+                letter.style.opacity = '';
+                $('mfEnvelope').classList.remove('is-sealed');
+                $('mfSealTip').textContent = '信纸装进去了，按住信封顶部的封口条，从左往右滑';
+                later(function () {
+                    letter.classList.add('is-in');
+                    sfxPaper(0.7, 0.14);
+                }, 500);
+                later(function () {
+                    $('mfSealTip').textContent = '按住信封顶部的封口条，从左往右滑，把它粘好';
+                }, 1500);
+            }
+
+            const track = $('mfSealTrack');
+            track.addEventListener('pointerdown', function (e) {
+                if (sealDone) return;
+                e.preventDefault();
+                sealDragging = true;
+                sealStartX = e.clientX;
+                sealStartP = sealP;
+                const h = $('mfSealHandle');
+                if (h) h.classList.add('is-hidden');
+                try { track.setPointerCapture(e.pointerId); } catch (err) {}
+            });
+            track.addEventListener('pointermove', function (e) {
+                if (!sealDragging || sealDone) return;
+                const rect = track.getBoundingClientRect();
+                const dx = e.clientX - sealStartX;
+                sealP = Math.max(0, Math.min(1, sealStartP + dx / rect.width));
+                $('mfSealStrip').style.clipPath = 'inset(0 ' + ((1 - sealP) * 100) + '% 0 0)';
+                if (sealP > 0.05 && sealP < 0.95) $('mfSealTip').textContent = '继续往右滑…';
+                if (sealP >= 0.96) finishSeal();
+            });
+            function endDrag() {
+                if (!sealDragging) return;
+                sealDragging = false;
+                if (!sealDone && sealP < 0.96) {
+                    sealP = 0;
+                    const strip = $('mfSealStrip');
+                    strip.style.transition = 'clip-path 320ms ease';
+                    strip.style.clipPath = 'inset(0 100% 0 0)';
+                    setTimeout(function () { strip.style.transition = ''; }, 340);
+                    const h = $('mfSealHandle');
+                    if (h) h.classList.remove('is-hidden');
+                    $('mfSealTip').textContent = '再从左往右滑到底，才能粘牢哦';
+                }
+            }
+            track.addEventListener('pointerup', endDrag);
+            track.addEventListener('pointercancel', endDrag);
+
+            function finishSeal() {
+                sealDone = true;
+                sealP = 1;
+                const strip = $('mfSealStrip');
+                strip.style.transition = 'clip-path 200ms ease';
+                strip.style.clipPath = 'inset(0 0 0 0)';
+                $('mfEnvelope').classList.add('is-sealed');
+                $('mfSealTip').textContent = '粘好啦，信正在送进树洞…';
+                sfxPaper(0.5, 0.16);
+                later(function () { sfxPaper(0.4, 0.1); }, 250);
+                later(function () { startFly(); }, 1100);
+            }
+
+            /* ---------- 信封飞进门 + 关门 + 存数据 ---------- */
+            function startFly() {
+                showStep('fly');
+                const flyEnv = $('mfFlyingEnv');
+                const flyDoor = $('mfFlyDoor');
+                flyDoor.style.transition = 'opacity 450ms ease';
+                flyDoor.style.opacity = '1';
+                flyDoor.src = 'img/treehole/door-open.png';
+                flyEnv.classList.remove('is-flying');
+                void flyEnv.offsetWidth;
+                later(function () {
+                    flyEnv.classList.add('is-flying');
+                    sfxFly();
+                }, 300);
+                later(function () {
+                    /* 信封进门后，门淡出 → 换关门图 → 淡入，像门缓缓合上 */
+                    flyDoor.style.opacity = '0';
+                    sfxClose();
+                    $('mfFlyTip').textContent = '门轻轻关上了';
+                    later(function () {
+                        flyDoor.src = 'img/treehole/door-closed.png';
+                        flyDoor.style.opacity = '1';
+                    }, 450);
+                }, 1750);
+                later(function () {
+                    saveLetter();
+                    showDone();
+                }, 2800);
+            }
+
+            function saveLetter() {
+                const input = document.getElementById('treeholeInput');
+                const text = (input && input.value ? input.value : '').trim();
+                if (!text || !currentUser) return;
+                const db = loadDB();
+                if (!db.users[currentUser]) db.users[currentUser] = { pass: '', letters: [] };
+                db.users[currentUser].letters = db.users[currentUser].letters || [];
+                db.users[currentUser].letters.push({
+                    id: Date.now() + '_' + Math.floor(Math.random() * 1000),
+                    text: text,
+                    season: season,
+                    ts: Date.now()
+                });
+                saveDB(db);
+                /* 纸上的字保留，不自动清空，避免误删 */
+            }
+
+            function showDone() {
+                showStep('done');
+                $('mfDoneTitle').textContent = '信件已存入树洞';
+                $('mfDoneSub').textContent = '它会在树洞里，慢慢等你回来取';
+            }
+            $('mfDoneOk').addEventListener('click', close);
+
+            /* ---------- 取信：列表 + 读信 ---------- */
+            function openList() {
+                showStep('list');
+                const list = $('mfLetterList');
+                list.innerHTML = '';
+                $('mfListTitle').textContent = currentUser + ' 的信件';
+                if (!currentLetters.length) {
+                    const empty = document.createElement('p');
+                    empty.className = 'mf-empty';
+                    empty.textContent = '树洞还没有你的信，先去存一封吧';
+                    list.appendChild(empty);
+                    return;
+                }
+                currentLetters.slice().reverse().forEach(function (letter) {
+                    const card = document.createElement('button');
+                    card.className = 'mf-letter-card';
+                    card.type = 'button';
+                    const d = new Date(letter.ts);
+                    const dateStr = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+                    const preview = letter.text.length > 26 ? letter.text.slice(0, 26) + '…' : letter.text;
+                    const img = document.createElement('img');
+                    img.src = SEASON_IMG[letter.season] || SEASON_IMG.spring;
+                    img.alt = '';
+                    const info = document.createElement('div');
+                    info.className = 'mf-letter-info';
+                    const date = document.createElement('span');
+                    date.className = 'mf-letter-date';
+                    date.textContent = dateStr + ' · ' + (SEASON_NAME[letter.season] || '') + '信使';
+                    const prev = document.createElement('span');
+                    prev.className = 'mf-letter-preview';
+                    prev.textContent = preview;
+                    info.appendChild(date);
+                    info.appendChild(prev);
+                    card.appendChild(img);
+                    card.appendChild(info);
+                    card.addEventListener('click', function () { openOpen(letter); });
+                    list.appendChild(card);
+                });
+            }
+
+            function openRead(letter) {
+                showStep('read');
+                const d = new Date(letter.ts);
+                const dateStr = d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+                const meta = $('mfReadMeta');
+                meta.innerHTML = '';
+                const img = document.createElement('img');
+                img.src = SEASON_IMG[letter.season] || SEASON_IMG.spring;
+                img.alt = '';
+                const span = document.createElement('span');
+                span.textContent = dateStr + ' · ' + (SEASON_NAME[letter.season] || '') + '信使';
+                meta.appendChild(img);
+                meta.appendChild(span);
+                $('mfReadText').textContent = letter.text;
+                /* 每次进入读信，重新播放信纸展开动画 */
+                const paper = document.querySelector('.mf-read-paper');
+                if (paper) {
+                    paper.classList.remove('is-enter');
+                    void paper.offsetWidth;
+                    paper.classList.add('is-enter');
+                }
+            }
+            $('mfReadBack').addEventListener('click', openList);
+            $('mfListClose').addEventListener('click', close);
+
+            /* ---------- 取信：滑动撕开信封 ---------- */
+            function openOpen(letter) {
+                currentOpenLetter = letter;
+                openP = 0; openDone = false; openDragging = false; openLastTear = 0;
+                showStep('open');
+                const env = $('mfOpenEnv');
+                env.classList.remove('is-opened', 'is-gone');
+                const strip = $('mfOpenStrip');
+                strip.style.transition = '';
+                strip.style.clipPath = 'inset(0 0 0 0)';
+                const h = $('mfOpenHandle');
+                if (h) h.classList.remove('is-hidden');
+                $('mfOpenTip').textContent = '按住胶条，从左往右滑，把信撕开';
+            }
+
+            const openTrack = $('mfOpenTrack');
+            openTrack.addEventListener('pointerdown', function (e) {
+                if (openDone) return;
+                e.preventDefault();
+                openDragging = true;
+                openStartX = e.clientX;
+                openStartP = openP;
+                openLastTear = openP;
+                const h = $('mfOpenHandle');
+                if (h) h.classList.add('is-hidden');
+                try { openTrack.setPointerCapture(e.pointerId); } catch (err) {}
+            });
+            openTrack.addEventListener('pointermove', function (e) {
+                if (!openDragging || openDone) return;
+                const rect = openTrack.getBoundingClientRect();
+                const dx = e.clientX - openStartX;
+                openP = Math.max(0, Math.min(1, openStartP + dx / rect.width));
+                /* 胶条从左往右被撕开：左侧逐步裁掉 */
+                $('mfOpenStrip').style.clipPath = 'inset(0 0 0 ' + (openP * 100) + '%)';
+                if (openP - openLastTear >= 0.18) {
+                    openLastTear = openP;
+                    sfxPaper(0.09, 0.05);
+                }
+                if (openP > 0.05 && openP < 0.95) $('mfOpenTip').textContent = '继续往右滑，撕开它…';
+                if (openP >= 0.96) finishOpen();
+            });
+            function endOpenDrag() {
+                if (!openDragging) return;
+                openDragging = false;
+                if (!openDone && openP < 0.96) {
+                    openP = 0;
+                    const strip = $('mfOpenStrip');
+                    strip.style.transition = 'clip-path 320ms ease';
+                    strip.style.clipPath = 'inset(0 0 0 0)';
+                    setTimeout(function () { strip.style.transition = ''; }, 340);
+                    const h = $('mfOpenHandle');
+                    if (h) h.classList.remove('is-hidden');
+                    $('mfOpenTip').textContent = '再从左往右滑到底，才能撕开哦';
+                }
+            }
+            openTrack.addEventListener('pointerup', endOpenDrag);
+            openTrack.addEventListener('pointercancel', endOpenDrag);
+
+            function finishOpen() {
+                openDone = true;
+                openP = 1;
+                const strip = $('mfOpenStrip');
+                strip.style.transition = 'clip-path 220ms ease';
+                strip.style.clipPath = 'inset(0 0 0 100%)';
+                const env = $('mfOpenEnv');
+                env.classList.add('is-opened');
+                $('mfOpenTip').textContent = '信取出来了…';
+                sfxTear();
+                later(function () { sfxPaper(0.35, 0.1); }, 180);
+                later(function () {
+                    env.classList.remove('is-opened');
+                    env.classList.add('is-gone');
+                }, 750);
+                later(function () {
+                    if (currentOpenLetter) openRead(currentOpenLetter);
+                }, 1150);
+            }
+            $('mfOpenBack').addEventListener('click', function () {
+                clearTimers();
+                openList();
+            });
+
+            /* ---------- 关闭 / 入口 ---------- */
+            $('mfClose').addEventListener('click', close);
+            overlay.addEventListener('keydown', function (e) {
+                if (e.key !== 'Escape') return;
+                const active = overlay.querySelector('.mf-step.is-active');
+                if (active && (active.dataset.step === 'knock' || active.dataset.step === 'fly')) return;
+                close();
+            });
+            $('mfBackdrop').addEventListener('click', function () {
+                const active = overlay.querySelector('.mf-step.is-active');
+                if (active && (active.dataset.step === 'knock' || active.dataset.step === 'fly')) return;
+                close();
+            });
+
+            $('tkCastBtn').addEventListener('click', function () {
+                if (window.__treehole && window.__treehole.cast) window.__treehole.cast();
+            });
+            $('tkSaveBtn').addEventListener('click', function () {
+                const input = document.getElementById('treeholeInput');
+                const text = (input && input.value ? input.value : '').trim();
+                if (!text) { showToast('先在打字机上写点什么，再存进信箱哦'); return; }
+                open('save');
+            });
+            $('tkLoadBtn').addEventListener('click', function () { open('load'); });
+
+            /* ---------- 轻提示 ---------- */
+            let toastTimer = 0;
+            function showToast(msg) {
+                let t = document.getElementById('mfToast');
+                if (!t) {
+                    t = document.createElement('div');
+                    t.id = 'mfToast';
+                    t.className = 'mf-toast';
+                    document.body.appendChild(t);
+                }
+                t.textContent = msg;
+                t.classList.add('is-show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () { t.classList.remove('is-show'); }, 2200);
+            }
+
+            window.__mailFlow = { open: open, close: close };
+            }
+            if (document.getElementById('mailFlow')) boot();
+            else document.addEventListener('DOMContentLoaded', boot);
+        })();
+
+        /* ===== 首页：视频播完 → 定格 → 文字淡入 ===== */
+        const homeVideo = document.querySelector(".home-video");
+        const homeStatic = document.querySelector(".home-static");
+        const homeContent = document.querySelector(".home-content");
+
+        if (homeVideo) {
+            homeVideo.addEventListener("ended", () => {
+                homeStatic.style.opacity = "1";
+                if (window.__homeBgm) window.__homeBgm.start();
+                setTimeout(() => {
+                    homeContent.style.opacity = "1";
+                }, 700);
+            });
+
+            homeVideo.addEventListener("error", () => {
+                homeStatic.style.opacity = "1";
+                homeContent.style.opacity = "1";
+                if (window.__homeBgm) window.__homeBgm.start();
+            });
+
+            /* 兜底：视频只要没出画面（读不出尺寸），就不再等它，直接把定格图和文字亮出来，绝不留白屏 */
+            function homeFallback() {
+                const ok = homeVideo.readyState >= 2 && homeVideo.videoWidth > 0 && !homeVideo.error;
+                if (ok) return;
+                homeStatic.style.opacity = "1";
+                homeContent.style.opacity = "1";
+                if (window.__homeBgm) window.__homeBgm.start();
+            }
+            setTimeout(homeFallback, 1600);
+            setTimeout(homeFallback, 3400);
+        }
+
+        /* 音乐默认就是开的：一进页面就起，跟视频开始变色的那一下同步 */
+        setTimeout(function () {
+            if (window.__homeBgm) window.__homeBgm.start();
+        }, 80);
+    </script>
+
+    <!-- 树洞信箱：存信 / 取信 完整流程 -->
+    <div class="mail-overlay" id="mailFlow" aria-hidden="true">
+        <div class="mf-backdrop" id="mfBackdrop"></div>
+        <button class="mf-close" id="mfClose" type="button" aria-label="关闭">×</button>
+
+        <!-- 第一步：选蜗牛信使 -->
+        <div class="mf-step" data-step="select">
+            <div class="mf-panel mf-select-panel">
+                <h2 class="mf-title">选择你的蜗牛信使</h2>
+                <p class="mf-sub">它会替你把信送进树洞</p>
+                <div class="mf-snails">
+                    <button class="mf-snail" data-season="spring" type="button">
+                        <img src="img/season/tight/snail-spring.png" alt="春蜗牛">
+                        <span>春 · 新芽</span>
+                    </button>
+                    <button class="mf-snail" data-season="summer" type="button">
+                        <img src="img/season/tight/snail-summer.png" alt="夏蜗牛">
+                        <span>夏 · 繁花</span>
+                    </button>
+                    <button class="mf-snail" data-season="autumn" type="button">
+                        <img src="img/season/tight/snail-autumn.png" alt="秋蜗牛">
+                        <span>秋 · 落叶</span>
+                    </button>
+                    <button class="mf-snail" data-season="winter" type="button">
+                        <img src="img/season/tight/snail-winter.png" alt="冬蜗牛">
+                        <span>冬 · 落雪</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第二步：蜗牛敲门 + 问话 -->
+        <div class="mf-step" data-step="knock">
+            <div class="mf-scene" id="mfScene">
+                <img class="mf-door mf-door-closed" id="mfDoorClosed" src="img/treehole/door-closed.png" alt="树洞门">
+                <img class="mf-door mf-door-open" id="mfDoorOpen" src="img/treehole/door-open.png" alt="打开的树洞门">
+                <img class="mf-snail-actor" id="mfSnailActor" src="" alt="蜗牛信使">
+                <div class="mf-bubble" id="mfBubble">
+                    <p class="mf-bubble-text" id="mfBubbleText"></p>
+                    <div class="mf-bubble-actions" id="mfBubbleActions">
+                        <button class="mf-btn mf-btn-primary" id="mfYes" type="button">是</button>
+                        <button class="mf-btn" id="mfNo" type="button">不是</button>
+                    </div>
+                </div>
+                <p class="mf-knock-hint" id="mfKnockHint">轻点树洞的门，叫小蜗牛出来</p>
+            </div>
+        </div>
+
+        <!-- 第三步：账号（存=设置/验证，取=登录） -->
+        <div class="mf-step" data-step="auth">
+            <div class="mf-panel mf-auth-panel">
+                <h3 class="mf-title" id="mfAuthTitle">设置你的信箱密码</h3>
+                <p class="mf-sub" id="mfAuthSub">用用户名和密码，以后来取信</p>
+                <label class="mf-field">
+                    <span>用户名</span>
+                    <input id="mfUser" type="text" autocomplete="off" maxlength="16" placeholder="给自己起个名字">
+                </label>
+                <label class="mf-field">
+                    <span>密码</span>
+                    <input id="mfPass" type="password" autocomplete="new-password" maxlength="20" placeholder="设置密码">
+                </label>
+                <label class="mf-field" id="mfConfirmRow">
+                    <span>再输一次密码</span>
+                    <input id="mfPass2" type="password" autocomplete="new-password" maxlength="20" placeholder="确认密码">
+                </label>
+                <p class="mf-err" id="mfAuthErr"></p>
+                <div class="mf-btn-row">
+                    <button class="mf-btn mf-btn-primary" id="mfAuthOk" type="button">进入信箱</button>
+                    <button class="mf-btn mf-btn-ghost" id="mfAuthBack" type="button">返回</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第四步（存）：信纸滑入信封 + 滑动封口 -->
+        <div class="mf-step" data-step="seal">
+            <div class="mf-seal-stage">
+                <div class="mf-envelope" id="mfEnvelope">
+                    <img class="mf-env-img" src="img/treehole/envelope-new.png" alt="信封">
+                    <div class="mf-letter" id="mfLetter">
+                        <p id="mfLetterText"></p>
+                    </div>
+                    <div class="mf-seal-track" id="mfSealTrack">
+                        <div class="mf-seal-handle" id="mfSealHandle"><span>→</span></div>
+                        <div class="mf-seal-strip" id="mfSealStrip">
+                            <img src="img/treehole/seal-strip-clean.png" alt="封口胶条">
+                        </div>
+                    </div>
+                    <div class="mf-seal-tip" id="mfSealTip">按住胶条，从左往右滑，把信封粘好</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第五步（存）：信封飞进树洞门 -->
+        <div class="mf-step" data-step="fly">
+            <div class="mf-fly-scene">
+                <img class="mf-door mf-fly-door" id="mfFlyDoor" src="img/treehole/door-open.png" alt="树洞">
+                <div class="mf-flying-env" id="mfFlyingEnv">
+                    <img src="img/treehole/envelope-sealed.png" alt="信封">
+                </div>
+                <p class="mf-fly-tip" id="mfFlyTip">信正在送进树洞…</p>
+            </div>
+        </div>
+
+        <!-- 第六步（取）：信件列表 -->
+        <div class="mf-step" data-step="list">
+            <div class="mf-panel mf-list-panel">
+                <h3 class="mf-title" id="mfListTitle">你的信件</h3>
+                <div class="mf-letter-list" id="mfLetterList"></div>
+                <div class="mf-btn-row">
+                    <button class="mf-btn mf-btn-ghost" id="mfListClose" type="button">关闭</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第六步之二（取）：撕信封 -->
+        <div class="mf-step" data-step="open">
+            <div class="mf-open-stage">
+                <div class="mf-open-env" id="mfOpenEnv">
+                    <img class="mf-open-env-img" src="img/treehole/envelope-new.png" alt="信封">
+                    <div class="mf-seal-track mf-open-track" id="mfOpenTrack">
+                        <div class="mf-seal-handle mf-open-handle" id="mfOpenHandle"><span>→</span></div>
+                        <div class="mf-seal-strip mf-open-strip" id="mfOpenStrip">
+                            <img src="img/treehole/seal-strip-clean.png" alt="封口胶条">
+                        </div>
+                    </div>
+                </div>
+                <p class="mf-open-tip" id="mfOpenTip">按住胶条，从左往右滑，把信撕开</p>
+                <div class="mf-open-back-row">
+                    <button class="mf-btn mf-btn-ghost" id="mfOpenBack" type="button">返回信件列表</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第七步（取）：读信 -->
+        <div class="mf-step" data-step="read">
+            <div class="mf-read-paper">
+                <div class="mf-read-meta" id="mfReadMeta"></div>
+                <p class="mf-read-text" id="mfReadText"></p>
+                <div class="mf-btn-row">
+                    <button class="mf-btn mf-btn-primary" id="mfReadBack" type="button">返回信件列表</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 完成提示 -->
+        <div class="mf-step" data-step="done">
+            <div class="mf-done-panel">
+                <div class="mf-done-mark">✓</div>
+                <h3 class="mf-title" id="mfDoneTitle">信件已存入树洞</h3>
+                <p class="mf-sub" id="mfDoneSub">它会在树洞里，慢慢等你回来取</p>
+                <button class="mf-btn mf-btn-primary" id="mfDoneOk" type="button">好</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
